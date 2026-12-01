@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WCAG 2.1 AA Accessible Inclusive MEAL Dashboard Prototype | Debbrata Kumar Adhikary</title>
+  <title>Inclusive Organisational MEAL System Prototype (WCAG 2.1 AA) | Debbrata Kumar Adhikary</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -15,54 +15,75 @@
       --plum: #5B2168;      /* 11.28:1 on #FFFFFF (WCAG AAA) */
       --charcoal: #1F2937;  /* 14.68:1 on #FFFFFF (WCAG AAA) */
       --muted: #374151;     /* 10.31:1 on #FFFFFF (WCAG AAA) */
-      --bg: #F8FAFC;
+      --bg: #F4F7FA;
       --surface: #FFFFFF;
+      --surface-alt: #F8FAFC;
       --border: #94A3B8;
-      --focus: #B45309;     /* High-contrast focus ring */
+      --focus: #B45309;     /* 5.02:1 on #FFFFFF (WCAG AA) */
       --warn-bg: #FFFBEB;
       --warn-border: #92400E;
       --firewall-bg: #FEF2F2;
-      --firewall-border: #991B1B;
+      --firewall-border: #991B1B; /* 7.60:1 on #FEF2F2 (WCAG AAA) */
+      --font-scale: 1;
+    }
+
+    body.ultra-hc {
+      --navy: #000000;
+      --teal: #000000;
+      --rust: #000000;
+      --plum: #000000;
+      --charcoal: #000000;
+      --muted: #000000;
+      --bg: #FFFFFF;
+      --surface: #FFFFFF;
+      --surface-alt: #FFFFFF;
+      --border: #000000;
+      --focus: #000000;
+      --warn-bg: #FFF59D;
+      --warn-border: #000000;
+      --firewall-bg: #FFEBEE;
+      --firewall-border: #000000;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
 
+    html { font-size: calc(16px * var(--font-scale)); }
+
     body {
       margin: 0;
       font-family: "Nirmala UI", "Noto Sans Bengali", "Segoe UI", Arial, sans-serif;
-      font-size: 16px;
+      font-size: 1rem;
       line-height: 1.55;
       color: var(--charcoal);
       background: var(--bg);
     }
 
-    /* Skip Link - WCAG 2.4.1 Bypass Blocks */
+    /* Skip Link - WCAG 2.4.1 */
     .skip-link {
       position: absolute;
-      top: -60px;
+      top: -80px;
       left: 12px;
-      z-index: 1000;
+      z-index: 2000;
       background: var(--navy);
       color: #FFFFFF;
-      padding: 10px 16px;
+      padding: 10px 18px;
       font-weight: 700;
       text-decoration: none;
       border-radius: 4px;
     }
     .skip-link:focus {
-      top: 12px;
+      top: 10px;
       outline: 3px solid var(--focus);
       outline-offset: 2px;
     }
 
-    /* Visible High-Contrast Focus Indicator - WCAG 2.4.7 */
-    a:focus-visible, button:focus-visible, select:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
+    a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
       outline: 3px solid var(--focus);
       outline-offset: 2px;
     }
 
     .container {
-      max-width: 1120px;
+      max-width: 1180px;
       margin: 0 auto;
       padding: 0 18px;
     }
@@ -71,14 +92,43 @@
       background: var(--warn-bg);
       border-bottom: 2px solid var(--warn-border);
       color: var(--charcoal);
-      font-size: 0.92rem;
+      font-size: 0.88rem;
+      padding: 7px 0;
+    }
+
+    /* Accessibility & Role Control Bar */
+    .utility-bar {
+      background: #EBF1F6;
+      border-bottom: 1.5px solid var(--border);
       padding: 8px 0;
+    }
+    body.ultra-hc .utility-bar { background: #FFF59D; border-bottom: 2px solid #000000; }
+
+    .utility-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .utility-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .utility-label {
+      font-weight: 700;
+      font-size: 0.86rem;
+      color: var(--navy);
     }
 
     header.site-header {
       background: var(--navy);
       color: #FFFFFF;
-      padding: 20px 0 18px;
+      padding: 18px 0 16px;
       border-bottom: 4px solid var(--teal);
     }
 
@@ -92,95 +142,160 @@
 
     .site-title {
       margin: 0;
-      font-size: 1.45rem;
-      line-height: 1.3;
+      font-size: 1.42rem;
+      line-height: 1.28;
     }
 
     .site-subtitle {
       margin: 4px 0 0;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       color: #E2E8F0;
-    }
-
-    .lang-controls {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
-      min-height: 44px; /* WCAG 2.5.5 touch target friendly */
-      padding: 8px 14px;
+      min-height: 44px;
+      padding: 6px 13px;
       border-radius: 6px;
-      border: 2px solid transparent;
+      border: 2px solid var(--navy);
       font-family: inherit;
-      font-size: 0.95rem;
+      font-size: 0.88rem;
       font-weight: 700;
       cursor: pointer;
-      transition: background 0.15s ease;
-    }
-
-    .btn-lang {
       background: #FFFFFF;
       color: var(--navy);
+    }
+    .btn:hover { background: #E6F0FA; }
+    .btn[aria-pressed="true"] {
+      background: var(--teal);
+      color: #FFFFFF;
+      border-color: var(--teal);
+    }
+    .btn-header {
       border-color: #FFFFFF;
     }
-    .btn-lang[aria-pressed="true"] {
+    .btn-header[aria-pressed="true"] {
       background: var(--teal);
       color: #FFFFFF;
       border-color: #FFFFFF;
     }
+    .btn-sm {
+      min-height: 38px;
+      padding: 4px 10px;
+      font-size: 0.84rem;
+    }
+    .btn-primary {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+    .btn-primary:hover { background: #00284D; }
 
-    .btn-secondary {
+    select.role-select {
+      min-height: 38px;
+      padding: 4px 10px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--charcoal);
       background: #FFFFFF;
-      color: var(--navy);
       border: 2px solid var(--navy);
-    }
-    .btn-secondary:hover {
-      background: #E6F0FA;
+      border-radius: 6px;
     }
 
-    main {
-      padding: 22px 0 36px;
+    /* Power BI App Navigation Tab Bar (WAI-ARIA Tabs Pattern) */
+    nav.app-nav {
+      background: #FFFFFF;
+      border-bottom: 2px solid var(--navy);
     }
+    .tablist {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 8px 0 0;
+    }
+    .tab-btn {
+      min-height: 44px;
+      padding: 10px 15px;
+      border: 2px solid transparent;
+      border-bottom: none;
+      border-radius: 6px 6px 0 0;
+      background: #F1F5F9;
+      color: var(--charcoal);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn:hover { background: #E2E8F0; }
+    .tab-btn[aria-selected="true"] {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+    .tab-btn.firewall-tab[aria-selected="true"] {
+      background: var(--firewall-border);
+      border-color: var(--firewall-border);
+    }
+    .tab-lock {
+      font-size: 0.78rem;
+      margin-left: 4px;
+      padding: 1px 5px;
+      border-radius: 3px;
+      background: #FEF2F2;
+      color: var(--firewall-border);
+      border: 1px solid var(--firewall-border);
+    }
+    .tab-btn[aria-selected="true"] .tab-lock {
+      background: #FFFFFF;
+      color: var(--firewall-border);
+    }
+
+    main { padding: 20px 0 38px; }
+
+    .tabpanel[hidden] { display: none; }
 
     .card {
       background: var(--surface);
       border: 1.5px solid var(--border);
       border-radius: 8px;
       padding: 18px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
+    }
+
+    .card.firewall-box {
+      background: var(--firewall-bg);
+      border: 2px solid var(--firewall-border);
     }
 
     h2 {
       margin: 0 0 12px;
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       color: var(--navy);
       border-bottom: 2px solid var(--navy);
-      padding-bottom: 6px;
+      padding-bottom: 5px;
     }
 
     h3 {
       margin: 0 0 8px;
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       color: var(--teal);
     }
 
-    /* Filter Slicers */
     .filters-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+      gap: 12px;
       align-items: end;
     }
 
     .field label {
       display: block;
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       margin-bottom: 4px;
       color: var(--charcoal);
     }
@@ -190,84 +305,79 @@
       min-height: 44px;
       padding: 8px 10px;
       font-family: inherit;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       color: var(--charcoal);
       background: #FFFFFF;
       border: 2px solid var(--navy);
       border-radius: 6px;
     }
+    .field select:disabled {
+      background: #E2E8F0;
+      color: #334155;
+      cursor: not-allowed;
+    }
 
-    /* Dynamic ARIA Live Banner (Mirrors Power BI Dynamic DAX Alt-Text) */
     .sr-summary-box {
       margin-top: 14px;
       padding: 12px 14px;
       background: #F0F5FA;
       border-left: 5px solid var(--navy);
       border-radius: 4px;
-      font-size: 0.95rem;
+      font-size: 0.93rem;
     }
 
-    /* KPI Cards */
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
       gap: 14px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .kpi-card {
       background: var(--surface);
       border: 2px solid var(--navy);
       border-radius: 8px;
-      padding: 16px;
+      padding: 15px;
     }
-
-    .kpi-card.firewall {
-      background: var(--firewall-bg);
-      border-color: var(--firewall-border);
-    }
+    .kpi-card.teal-card { border-color: var(--teal); }
+    .kpi-card.firewall { background: var(--firewall-bg); border-color: var(--firewall-border); }
 
     .kpi-label {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 700;
       color: var(--muted);
-      margin: 0 0 6px;
+      margin: 0 0 5px;
     }
 
     .kpi-value {
-      font-size: 1.85rem;
+      font-size: 1.8rem;
       font-weight: 700;
       color: var(--navy);
-      margin: 0 0 6px;
+      margin: 0 0 5px;
       line-height: 1.15;
     }
+    .kpi-card.teal-card .kpi-value { color: var(--teal); }
+    .kpi-card.firewall .kpi-value { color: var(--firewall-border); }
 
-    .kpi-card.firewall .kpi-value {
-      color: var(--firewall-border);
-    }
-
-    .kpi-note {
-      font-size: 0.85rem;
-      color: var(--charcoal);
-      margin: 0;
-    }
+    .kpi-note { font-size: 0.84rem; color: var(--charcoal); margin: 0; }
 
     .badge {
       display: inline-block;
       padding: 2px 8px;
       border-radius: 4px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
-      margin-top: 6px;
+      margin-top: 7px;
     }
     .badge-ok { background: #E6F4EA; color: var(--teal); border: 1px solid var(--teal); }
+    .badge-navy { background: #E6F0FA; color: var(--navy); border: 1px solid var(--navy); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn-border); border: 1px solid var(--warn-border); }
     .badge-lock { background: #FFFFFF; color: var(--firewall-border); border: 1px solid var(--firewall-border); }
 
-    /* Charts */
     .charts-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 18px;
     }
 
     .chart-header {
@@ -276,113 +386,116 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
-    .bar-list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-    }
-
-    .bar-item {
-      margin-bottom: 12px;
-    }
-
+    .bar-list { list-style: none; padding: 0; margin: 0; }
+    .bar-item { margin-bottom: 11px; }
     .bar-meta {
       display: flex;
       justify-content: space-between;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 600;
       margin-bottom: 4px;
       gap: 8px;
     }
-
     .bar-track {
       width: 100%;
       height: 22px;
       background: #E2E8F0;
-      border: 1px solid #64748B;
+      border: 1.5px solid #475569;
       border-radius: 4px;
       overflow: hidden;
     }
-
-    .bar-fill {
-      height: 100%;
-      background: var(--navy);
-    }
+    .bar-fill { height: 100%; background: var(--navy); }
     .bar-fill.teal {
       background: var(--teal);
-      background-image: repeating-linear-gradient(45deg, transparent, transparent 6px, rgba(255,255,255,0.22) 6px, rgba(255,255,255,0.22) 10px);
+      background-image: repeating-linear-gradient(45deg, transparent, transparent 6px, rgba(255,255,255,0.25) 6px, rgba(255,255,255,0.25) 10px);
     }
     .bar-fill.rust {
       background: var(--rust);
-      background-image: repeating-linear-gradient(-45deg, transparent, transparent 6px, rgba(255,255,255,0.22) 6px, rgba(255,255,255,0.22) 10px);
+      background-image: repeating-linear-gradient(-45deg, transparent, transparent 6px, rgba(255,255,255,0.25) 6px, rgba(255,255,255,0.25) 10px);
+    }
+    .bar-fill.plum {
+      background: var(--plum);
+      background-image: repeating-linear-gradient(90deg, transparent, transparent 6px, rgba(255,255,255,0.22) 6px, rgba(255,255,255,0.22) 10px);
     }
     .bar-fill.suppressed {
-      background: #475569;
-      background-image: repeating-linear-gradient(90deg, transparent, transparent 4px, rgba(255,255,255,0.35) 4px, rgba(255,255,255,0.35) 8px);
+      background: #374151;
+      background-image: repeating-linear-gradient(135deg, transparent, transparent 4px, rgba(255,255,255,0.4) 4px, rgba(255,255,255,0.4) 8px);
     }
 
-    /* Accessible Data Tables */
-    .table-wrap {
-      overflow-x: auto;
-      margin-top: 12px;
+    /* Qualitative Outcome Harvesting Cards */
+    .story-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 16px;
     }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
+    .story-card {
+      background: var(--surface-alt);
+      border: 1.5px solid var(--navy);
+      border-left: 6px solid var(--teal);
+      border-radius: 6px;
+      padding: 15px;
+    }
+    .story-quote {
+      margin: 10px 0;
+      padding: 10px 12px;
+      background: #FFFFFF;
+      border-left: 4px solid var(--plum);
+      font-style: normal;
+      font-weight: 600;
+      color: var(--charcoal);
       font-size: 0.92rem;
     }
-
-    caption {
-      text-align: left;
-      font-weight: 700;
-      color: var(--navy);
-      margin-bottom: 6px;
+    .story-meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin: 4px 0;
     }
 
-    th, td {
-      padding: 8px 10px;
-      border: 1px solid #94A3B8;
-      text-align: left;
-    }
-
-    thead th {
-      background: var(--navy);
-      color: #FFFFFF;
-    }
-
-    tbody tr:nth-child(even) {
-      background: #F8FAFC;
-    }
-
-    .num {
-      text-align: right;
-      font-variant-numeric: tabular-nums;
-    }
-
+    /* Tables */
+    .table-wrap { overflow-x: auto; margin-top: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    caption { text-align: left; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+    th, td { padding: 8px 10px; border: 1px solid #94A3B8; text-align: left; vertical-align: top; }
+    thead th { background: var(--navy); color: #FFFFFF; }
+    tbody tr:nth-child(even) { background: var(--surface-alt); }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
     .hidden { display: none; }
 
-    details {
-      background: #F8FAFC;
-      border: 1.5px solid var(--border);
+    /* Stability 7-day strip */
+    .stability-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .day-pill {
+      background: #E6F4EA;
+      border: 2px solid var(--teal);
       border-radius: 6px;
-      padding: 12px 14px;
+      padding: 10px;
+      text-align: center;
     }
+    .day-pill strong { display: block; color: var(--teal); font-size: 0.95rem; }
+    .day-pill span { font-size: 0.82rem; color: var(--charcoal); }
 
-    summary {
-      font-weight: 700;
-      color: var(--navy);
-      cursor: pointer;
+    /* Access Denied Box for RLS Demo */
+    .rls-blocked {
+      padding: 24px;
+      background: var(--firewall-bg);
+      border: 2.5px dashed var(--firewall-border);
+      border-radius: 8px;
+      text-align: left;
     }
+    .rls-blocked h3 { color: var(--firewall-border); font-size: 1.15rem; }
 
     footer {
       background: #FFFFFF;
       border-top: 2px solid var(--navy);
       padding: 18px 0;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: var(--muted);
     }
 
@@ -396,231 +509,614 @@
 
   <div class="demo-banner" role="note" aria-label="Synthetic Data Notice">
     <div class="container" id="demo-notice">
-      <strong>Demonstration Notice:</strong> All metrics shown below are 100% synthetic NGO MEAL data built to demonstrate WCAG 2.1 Level AA accessibility, bilingual Bangla/English typography, WG-SS (18+) &amp; CFM (2 to 17) disaggregation, Unique ID deduplication, and small-cell suppression (n &lt; 5). Zero real beneficiary data is used.
+      <strong>Demonstration Notice:</strong> 100% synthetic NGO MEAL data illustrating WCAG 2.1 Level AA engineering, Dynamic RLS, Separate Semantic Models (A &amp; B), WG-SS (18+) &amp; CFM (2 to 17) disaggregation, Qualitative Outcome Harvesting, Participatory Learning, DQA, and Small-Cell Suppression (n &lt; 5). Zero real beneficiary records are used.
+    </div>
+  </div>
+
+  <!-- LIVE ACCESSIBILITY & POWER BI RLS SIMULATOR BAR -->
+  <div class="utility-bar" role="region" aria-label="Accessibility Controls and Power BI Row-Level Security Simulator">
+    <div class="container utility-row">
+      <div class="utility-group">
+        <label for="role-switcher" class="utility-label" id="lbl-rls">Power BI "View As Role" (Live RLS):</label>
+        <select id="role-switcher" class="role-select">
+          <option value="ed">Senior Management / ED (Model A + Model B)</option>
+          <option value="meal">Programme &amp; MEAL Staff (Model A Only)</option>
+          <option value="field_khulna">Field Staff - Khulna Division (Model A RLS Locked)</option>
+        </select>
+      </div>
+      <div class="utility-group" role="group" aria-label="Text Size and Contrast Controls">
+        <span class="utility-label" id="lbl-a11y">Display:</span>
+        <button type="button" class="btn btn-sm" id="font-100" aria-pressed="true">A 100%</button>
+        <button type="button" class="btn btn-sm" id="font-125" aria-pressed="false">A+ 125%</button>
+        <button type="button" class="btn btn-sm" id="font-150" aria-pressed="false">A++ 150%</button>
+        <button type="button" class="btn btn-sm" id="btn-hc" aria-pressed="false">Ultra High Contrast</button>
+      </div>
     </div>
   </div>
 
   <header class="site-header">
     <div class="container header-row">
       <div>
-        <h1 class="site-title" id="app-title">Inclusive Organisational MEAL Dashboard Prototype (WCAG 2.1 AA)</h1>
-        <p class="site-subtitle" id="app-subtitle">Architecture Sample: Debbrata Kumar Adhikary | Model A (Programme) + Model B (CFRM Firewall)</p>
+        <h1 class="site-title" id="app-title">Inclusive Organisational MEAL System Prototype (WCAG 2.1 Level AA)</h1>
+        <p class="site-subtitle" id="app-subtitle">Debbrata Kumar Adhikary | Unified Parent-Child MEAL, Feminist Outcomes, Two-Model Safeguarding Firewall &amp; Kobo/Power BI Architecture</p>
       </div>
-      <div class="lang-controls" role="group" aria-label="Language Switcher">
-        <button type="button" class="btn btn-lang" id="btn-en" aria-pressed="true">English (EN)</button>
-        <button type="button" class="btn btn-lang" id="btn-bn" aria-pressed="false">বাংলা (BN)</button>
+      <div class="utility-group" role="group" aria-label="Language Switcher">
+        <button type="button" class="btn btn-header" id="btn-en" aria-pressed="true">English (EN)</button>
+        <button type="button" class="btn btn-header" id="btn-bn" aria-pressed="false">বাংলা (BN)</button>
       </div>
     </div>
   </header>
 
+  <!-- WAI-ARIA ACCESSIBLE APP TABS -->
+  <nav class="app-nav" aria-label="Power BI App Views">
+    <div class="container">
+      <div class="tablist" role="tablist" aria-label="Organisational MEAL Views">
+        <button type="button" class="tab-btn" role="tab" id="tab-prog" aria-selected="true" aria-controls="panel-prog">
+          1. Programme Master (Model A)
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-qual" aria-selected="false" aria-controls="panel-qual" tabindex="-1">
+          2. Qualitative Outcomes &amp; Learning
+        </button>
+        <button type="button" class="tab-btn firewall-tab" role="tab" id="tab-exec" aria-selected="false" aria-controls="panel-exec" tabindex="-1">
+          3. Org Dev &amp; CFRM Firewall (Model B) <span class="tab-lock" id="exec-lock-badge">ED Only</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-dqa" aria-selected="false" aria-controls="panel-dqa" tabindex="-1">
+          4. DQA &amp; 7-Day Stability
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-irs" aria-selected="false" aria-controls="panel-irs" tabindex="-1">
+          5. 12-Field IRS Explorer
+        </button>
+      </div>
+    </div>
+  </nav>
+
   <main id="main-content" class="container" tabindex="-1">
-    <!-- SECTION 1: FILTERS & DYNAMIC ARIA ALT-TEXT -->
-    <section class="card" aria-labelledby="filters-heading">
-      <h2 id="filters-heading">Interactive Slicers &amp; Screen-Reader Live Summary</h2>
-      <div class="filters-grid">
-        <div class="field">
-          <label for="filter-project" id="lbl-project">Project Module</label>
-          <select id="filter-project">
-            <option value="all">All Active Modules (Central Master)</option>
-            <option value="swocchar">SWOCCHAR Women's Leadership Module</option>
-            <option value="education">Inclusive Education &amp; Skills Module</option>
-            <option value="rights">Community Rights &amp; Legal Aid Module</option>
-          </select>
+    <!-- =================================================================== -->
+    <!-- TAB 1: PROGRAMME MASTER & WG-SS / CFM DISAGGREGATION (MODEL A)      -->
+    <!-- =================================================================== -->
+    <section id="panel-prog" class="tabpanel" role="tabpanel" aria-labelledby="tab-prog">
+      <div class="card">
+        <h2 id="filters-heading">Interactive Slicers, Dynamic RLS &amp; Screen-Reader Live Summary</h2>
+        <div class="filters-grid">
+          <div class="field">
+            <label for="filter-project" id="lbl-project">Project Module</label>
+            <select id="filter-project">
+              <option value="all">All Active Modules (Central Master)</option>
+              <option value="swocchar">SWOCCHAR Women's Leadership Module</option>
+              <option value="education">Inclusive Education &amp; Skills Module</option>
+              <option value="rights">Community Rights &amp; Legal Aid Module</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filter-geo" id="lbl-geo">Geography / Setting</label>
+            <select id="filter-geo">
+              <option value="all">All Divisions &amp; Settings</option>
+              <option value="dhaka_urban">Dhaka (Urban / Peri-Urban)</option>
+              <option value="khulna_rural">Khulna / Satkhira (Rural / Coastal)</option>
+              <option value="sylhet_haor">Sylhet / Sunamganj (Haor)</option>
+              <option value="kurigram_char">Kurigram (Char / Riverine)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filter-gender" id="lbl-gender">Gender Identity</label>
+            <select id="filter-gender">
+              <option value="all">All Genders</option>
+              <option value="female">Women &amp; Girls (Female)</option>
+              <option value="male">Men &amp; Boys (Male)</option>
+              <option value="diverse">Hijra / Gender-Diverse</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filter-disability" id="lbl-disability">Disability Standard (WG-SS / CFM)</label>
+            <select id="filter-disability">
+              <option value="all">All Participants</option>
+              <option value="pwd">Persons with Disabilities (WG-SS / CFM)</option>
+              <option value="nonpwd">Non-Disabled Participants</option>
+              <option value="infant">Infants Ages 0 to 1 (Not Classified)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filter-ptype" id="lbl-ptype">Participant Type (No Conflation)</label>
+            <select id="filter-ptype">
+              <option value="all">All Participant Roles</option>
+              <option value="direct_pwd">Person with Disability (Direct)</option>
+              <option value="caregiver">Caregiver / Mother of Child with Disability</option>
+              <option value="community">Community Member / Duty-Bearer</option>
+            </select>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn" id="btn-reset">Reset</button>
+            <button type="button" class="btn btn-primary" id="btn-export-csv">Export Safe CSV</button>
+          </div>
         </div>
-        <div class="field">
-          <label for="filter-gender" id="lbl-gender">Gender Disaggregation</label>
-          <select id="filter-gender">
-            <option value="all">All Genders</option>
-            <option value="female">Women &amp; Girls (Female)</option>
-            <option value="male">Men &amp; Boys (Male)</option>
-            <option value="diverse">Hijra / Gender-Diverse</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="filter-disability" id="lbl-disability">Disability Status (WG-SS 18+ / CFM 2 to 17)</label>
-          <select id="filter-disability">
-            <option value="all">All Participants</option>
-            <option value="pwd">Persons with Disabilities (WG-SS / CFM)</option>
-            <option value="nonpwd">Non-Disabled Participants</option>
-            <option value="infant">Infants Ages 0 to 1 (Not Classified)</option>
-          </select>
-        </div>
-        <div>
-          <button type="button" class="btn btn-secondary" id="btn-reset">Reset All Filters</button>
+
+        <div class="sr-summary-box" role="status" aria-live="polite" aria-atomic="true" id="dynamic-alt-text">
+          Loading live accessible summary...
         </div>
       </div>
 
-      <!-- Mirrors Power BI Dynamic DAX Alt-Text via polite aria-live -->
-      <div class="sr-summary-box" role="status" aria-live="polite" aria-atomic="true" id="dynamic-alt-text">
-        Loading accessible KPI summary...
-      </div>
-    </section>
-
-    <!-- SECTION 2: KPI CARDS -->
-    <section aria-labelledby="kpi-heading">
-      <h2 id="kpi-heading">Core Organisational Indicators (Parent-Child Roll-Up)</h2>
       <div class="kpi-grid">
         <article class="kpi-card" aria-labelledby="kpi1-lbl">
           <h3 class="kpi-label" id="kpi1-lbl">Unique Participants (Deduplicated)</h3>
           <p class="kpi-value" id="kpi1-val">0</p>
-          <p class="kpi-note" id="kpi1-note">DistinctCount of HMAC Participant Key across modules</p>
-          <span class="badge badge-ok" id="kpi1-badge">Zero Double Counting</span>
+          <p class="kpi-note" id="kpi1-note">HMAC DistinctCount (cross-module overlap removed)</p>
+          <span class="badge badge-ok" id="kpi1-badge">0 Duplicates</span>
         </article>
-
-        <article class="kpi-card" aria-labelledby="kpi2-lbl">
+        <article class="kpi-card teal-card" aria-labelledby="kpi2-lbl">
           <h3 class="kpi-label" id="kpi2-lbl">Women &amp; Girls with Disabilities</h3>
           <p class="kpi-value" id="kpi2-val">0%</p>
-          <p class="kpi-note" id="kpi2-note">Share of active cohort (WG-SS 18+ &amp; CFM 2 to 17)</p>
-          <span class="badge badge-ok" id="kpi2-badge">Target: 60%+</span>
+          <p class="kpi-note" id="kpi2-note">WG-SS (18+) &amp; CFM (2 to 17) intersectional share</p>
+          <span class="badge badge-ok">Target: 60%+</span>
         </article>
-
         <article class="kpi-card" aria-labelledby="kpi3-lbl">
-          <h3 class="kpi-label" id="kpi3-lbl">Active Leadership Roles Held</h3>
+          <h3 class="kpi-label" id="kpi3-lbl">Substantive Leadership Power</h3>
           <p class="kpi-value" id="kpi3-val">0%</p>
-          <p class="kpi-note" id="kpi3-note">Substantive decision-making &amp; budget voice</p>
-          <span class="badge badge-ok" id="kpi3-badge">Common Core Index</span>
+          <p class="kpi-note" id="kpi3-note">Active voting, budget voice &amp; committee tenure</p>
+          <span class="badge badge-navy">Common Core Question Set</span>
         </article>
+        <article class="kpi-card teal-card" aria-labelledby="kpi4-lbl">
+          <h3 class="kpi-label" id="kpi4-lbl">Safe Physical &amp; Digital Access</h3>
+          <p class="kpi-value" id="kpi4-val">0%</p>
+          <p class="kpi-note" id="kpi4-note">Pre/post barrier-reduction &amp; CFRM trust index</p>
+          <span class="badge badge-ok">+19 pts vs. Baseline</span>
+        </article>
+      </div>
 
-        <article class="kpi-card firewall" aria-labelledby="kpi4-lbl">
-          <h3 class="kpi-label" id="kpi4-lbl">CFRM Resolved Within SLA (Model B)</h3>
-          <p class="kpi-value" id="kpi4-val">92%</p>
-          <p class="kpi-note" id="kpi4-note">Pre-aggregated monthly feed; zero case-level PII</p>
-          <span class="badge badge-lock" id="kpi4-badge">Isolated Model B | n &lt; 5 Guard</span>
-        </article>
+      <div class="charts-grid">
+        <section class="card" aria-labelledby="chart1-heading">
+          <div class="chart-header">
+            <h2 id="chart1-heading" style="border:none; padding:0; margin:0;">WG-SS (18+) &amp; CFM (2 to 17) Domains</h2>
+            <button type="button" class="btn btn-sm" id="toggle-tbl1" aria-expanded="false" aria-controls="tbl1-wrap">Show Data Table</button>
+          </div>
+          <p style="margin-top:0; font-size:0.88rem; color:var(--muted);">
+            Bridge_Participant_WGSS prevents multi-domain double counting. Any cell &lt; 5 automatically masks as <strong>&lt;5 (Suppressed)</strong>.
+          </p>
+          <ul class="bar-list" id="chart1-bars" role="img" aria-label="Participants by WG-SS and CFM domain"></ul>
+          <div id="tbl1-wrap" class="table-wrap hidden">
+            <table>
+              <caption>Accessible Data Table: Participants by Functioning Domain (Small-Cell n &lt; 5 Active)</caption>
+              <thead><tr><th scope="col">Functioning Standard / Domain</th><th scope="col" class="num">Reported Count</th><th scope="col">Privacy Guard</th></tr></thead>
+              <tbody id="tbl1-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="chart2-heading">
+          <div class="chart-header">
+            <h2 id="chart2-heading" style="border:none; padding:0; margin:0;">Project Modules vs. Master Deduplication</h2>
+            <button type="button" class="btn btn-sm" id="toggle-tbl2" aria-expanded="false" aria-controls="tbl2-wrap">Show Data Table</button>
+          </div>
+          <p id="dedup-explain" style="margin-top:0; font-size:0.88rem; color:var(--muted);">
+            Proves Parent-Child roll-up integrity: participants active in multiple modules are counted once in Central Master.
+          </p>
+          <ul class="bar-list" id="chart2-bars" role="img" aria-label="Module totals versus deduplicated Central Master"></ul>
+          <div id="tbl2-wrap" class="table-wrap hidden">
+            <table>
+              <caption>Accessible Data Table: Module Roll-Up vs. Central Master Deduplicated Count</caption>
+              <thead><tr><th scope="col">Module / Level</th><th scope="col" class="num">Count</th><th scope="col" class="num">Target</th><th scope="col" class="num">Achievement</th></tr></thead>
+              <tbody id="tbl2-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <section class="card" aria-labelledby="chart3-heading">
+        <div class="chart-header">
+          <h2 id="chart3-heading" style="border:none; padding:0; margin:0;">Intersectional Matrix: Geography Setting &times; Participant Type</h2>
+          <button type="button" class="btn btn-sm" id="toggle-tbl3" aria-expanded="false" aria-controls="tbl3-wrap">Hide Data Table</button>
+        </div>
+        <p style="margin-top:0; font-size:0.88rem; color:var(--muted);">
+          Separating <strong>Person with Disability (Direct)</strong> from <strong>Caregiver / Mother</strong> ensures child CFM scores and mother demographics never conflate, while enforcing n &lt; 5 privacy across small geographic pockets (char/haor).
+        </p>
+        <div id="tbl3-wrap" class="table-wrap">
+          <table>
+            <caption>Intersectional Participant Breakdown by Geography &amp; Role (Small-Cell n &lt; 5 Enforced)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Geography / Setting</th>
+                <th scope="col" class="num">Person with Disability (Direct)</th>
+                <th scope="col" class="num">Caregiver / Mother</th>
+                <th scope="col" class="num">Community / Duty-Bearer</th>
+                <th scope="col" class="num">Unique Total</th>
+              </tr>
+            </thead>
+            <tbody id="tbl3-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: QUALITATIVE OUTCOMES, FEMINIST VOICE & LEARNING CYCLE        -->
+    <!-- =================================================================== -->
+    <section id="panel-qual" class="tabpanel" role="tabpanel" aria-labelledby="tab-qual" hidden>
+      <div class="card">
+        <h2 id="qual-heading">Qualitative Advocacy Outcome Harvesting &amp; Substantive Power Shifts</h2>
+        <p style="margin-top:0; font-size:0.92rem;">
+          Quantitative counts alone cannot distinguish tokenistic attendance from genuine feminist and disability-justice change. This register pairs <strong>Outcome Harvesting</strong> evidence with verified community voices from women and girls with disabilities.
+        </p>
+        <div class="filters-grid" style="margin-bottom:14px;">
+          <div class="field">
+            <label for="filter-domain-qual">Filter by Change Domain</label>
+            <select id="filter-domain-qual">
+              <option value="all">All Qualitative Change Domains</option>
+              <option value="governance">Local Governance &amp; Budget Power</option>
+              <option value="access">Physical &amp; Digital Service Access</option>
+              <option value="safety">Safety, Dignity &amp; Safeguarding</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filter-quarter-qual">Harvesting Quarter</label>
+            <select id="filter-quarter-qual">
+              <option value="all">All Quarters (2026)</option>
+              <option value="Q2 2026">Q2 2026</option>
+              <option value="Q3 2026">Q3 2026</option>
+              <option value="Q4 2026">Q4 2026</option>
+            </select>
+          </div>
+        </div>
+        <div class="story-grid" id="qual-stories"></div>
+      </div>
+
+      <div class="card">
+        <h2>Quarterly Participatory Sense-Making &amp; Adaptive Action Tracker</h2>
+        <p style="margin-top:0; font-size:0.9rem; color:var(--muted);">
+          Operationalising <strong>"Nothing About Us Without Us"</strong>: constituency representatives co-interpret disaggregated Power BI trends each quarter, diagnose root barriers, and track binding programme adaptations before donor reports are finalised.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <caption>Participatory Sense-Making Learning Log (Illustrative Synthetic Cycle)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Quarter &amp; Evidence Trigger</th>
+                <th scope="col">Root Barrier Identified by Women &amp; Girls with Disabilities</th>
+                <th scope="col">Programme Adaptation Committed</th>
+                <th scope="col">Community Feedback Format</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody id="learning-body"></tbody>
+          </table>
+        </div>
       </div>
     </section>
 
-    <!-- SECTION 3: ACCESSIBLE CHARTS + SHOW DATA TABLE TOGGLES -->
-    <div class="charts-grid">
-      <section class="card" aria-labelledby="chart1-heading">
-        <div class="chart-header">
-          <h2 id="chart1-heading" style="border:none; padding:0; margin:0;">WG-SS (18+) &amp; CFM (2 to 17) Functional Domains</h2>
-          <button type="button" class="btn btn-secondary" id="toggle-tbl1" aria-expanded="false" aria-controls="tbl1-wrap">
-            Show Accessible Data Table
-          </button>
-        </div>
-        <p id="chart1-desc" style="margin-top:0; font-size:0.9rem; color:var(--muted);">
-          Multi-domain bridge prevents double counting in totals. Cells below 5 are automatically suppressed (&lt;5).
+    <!-- =================================================================== -->
+    <!-- TAB 3: ORG DEV & CFRM FIREWALL (SEPARATE SEMANTIC MODEL B)          -->
+    <!-- =================================================================== -->
+    <section id="panel-exec" class="tabpanel" role="tabpanel" aria-labelledby="tab-exec" hidden>
+      <div id="exec-blocked-view" class="rls-blocked hidden" role="alert">
+        <h3>Access Restricted: Physically Separate Semantic Model B (Executive Workspace)</h3>
+        <p>
+          You are currently simulating <strong id="blocked-role-name">Programme / Field Staff</strong>. In DCF's production Power BI architecture, Organisational Development (Board/Finance/HR) and pre-aggregated CFRM summaries reside in a <strong>physically separate Executive Workspace (Model B)</strong> rather than hidden tabs inside Model A. This guarantees that users with <em>Analyze in Excel</em> or export permissions in Model A can never query confidential executive or safeguarding tables.
         </p>
-        <ul class="bar-list" id="chart1-bars" role="img" aria-label="Bar chart of participant counts across disability functioning domains"></ul>
-        <div id="tbl1-wrap" class="table-wrap hidden">
+        <p style="margin-bottom:0;">
+          <strong>To inspect Model B:</strong> Switch the top bar <em>Power BI "View As Role"</em> selector to <strong>Senior Management / ED (Model A + Model B)</strong>.
+        </p>
+      </div>
+
+      <div id="exec-allowed-view">
+        <div class="card firewall-box">
+          <h2 style="color:var(--firewall-border); border-color:var(--firewall-border);">
+            Safeguarding &amp; Confidentiality Firewall Active (Model B: Senior Management / ED Only)
+          </h2>
+          <p style="margin:0; font-size:0.92rem;">
+            Raw CFRM and PSEAH case records remain strictly inside an isolated KoboToolbox project accessible only to DCF's Safeguarding Focal Point. Model B ingests <strong>monthly pre-aggregated anonymised counts only</strong> (zero names, zero phone numbers, zero case narratives) with universal <strong>n &lt; 5 suppression</strong>.
+          </p>
+        </div>
+
+        <div class="kpi-grid">
+          <article class="kpi-card">
+            <h3 class="kpi-label">Org Dev 1: Women with Disabilities in DCF Leadership</h3>
+            <p class="kpi-value">67%</p>
+            <p class="kpi-note">Board, executive &amp; technical committees with budget authority (Discrete KPI)</p>
+            <span class="badge badge-ok">Target: >= 60%</span>
+          </article>
+          <article class="kpi-card teal-card">
+            <h3 class="kpi-label">Org Dev 2: Audit &amp; Compliance Closure Rate</h3>
+            <p class="kpi-value">94%</p>
+            <p class="kpi-note">Annual financial &amp; governance audit actions closed on schedule (Standalone KPI)</p>
+            <span class="badge badge-ok">17 of 18 Closed</span>
+          </article>
+          <article class="kpi-card">
+            <h3 class="kpi-label">Org Dev 3: Staff MEAL &amp; WCAG Competency</h3>
+            <p class="kpi-value">89%</p>
+            <p class="kpi-note">DCF staff passing practical WG-SS, Kobo &amp; Power BI benchmark (Standalone KPI)</p>
+            <span class="badge badge-navy">Post-Training Rubric</span>
+          </article>
+          <article class="kpi-card firewall">
+            <h3 class="kpi-label">CFRM Cases Resolved Within SLA</h3>
+            <p class="kpi-value">92%</p>
+            <p class="kpi-note">Pre-aggregated monthly summary | Median resolution: 6.5 workdays</p>
+            <span class="badge badge-lock">Zero Case-Level PII</span>
+          </article>
+        </div>
+
+        <div class="charts-grid">
+          <section class="card">
+            <h2 style="color:var(--firewall-border); border-color:var(--firewall-border);">Anonymised CFRM Volume by Category (n &lt; 5 Guard)</h2>
+            <p style="margin-top:0; font-size:0.88rem; color:var(--muted);">
+              Notice how sensitive Safeguarding / PSEAH counts below 5 are automatically masked in Power BI to prevent indirect identification in small project areas.
+            </p>
+            <div class="table-wrap">
+              <table>
+                <caption>Pre-Aggregated CFRM Categories (Synthetic Annual Summary)</caption>
+                <thead><tr><th scope="col">Feedback / Complaint Category</th><th scope="col" class="num">Cases Logged</th><th scope="col" class="num">Resolved in SLA</th><th scope="col">Firewall Status</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Physical / Digital Accessibility Request</th><td class="num">28</td><td class="num">96%</td><td>Aggregated (Safe)</td></tr>
+                  <tr><th scope="row">Programme Quality &amp; Timing Feedback</th><td class="num">34</td><td class="num">91%</td><td>Aggregated (Safe)</td></tr>
+                  <tr><th scope="row">Information &amp; Referral Inquiry</th><td class="num">19</td><td class="num">95%</td><td>Aggregated (Safe)</td></tr>
+                  <tr><th scope="row">Sensitive Safeguarding / PSEAH Referral</th><td class="num"><strong>&lt;5 (Suppressed)</strong></td><td class="num"><strong>100% (24h SOP)</strong></td><td><strong>Masked (n &lt; 5)</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="card">
+            <h2>Accessible CFRM Intake Channel Diversity</h2>
+            <p style="margin-top:0; font-size:0.88rem; color:var(--muted);">
+              Tracks whether persons with diverse disabilities (deaf, blind, low-literacy, rural) have equitable safe channels to submit feedback.
+            </p>
+            <ul class="bar-list" role="img" aria-label="CFRM submissions by accessible intake channel">
+              <li class="bar-item"><div class="bar-meta"><span>Peer Women Focal Points (In-Person)</span><span>36 (43%)</span></div><div class="bar-track" aria-hidden="true"><div class="bar-fill teal" style="width:100%"></div></div></li>
+              <li class="bar-item"><div class="bar-meta"><span>Toll-Free Voice Hotline</span><span>24 (29%)</span></div><div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:67%"></div></div></li>
+              <li class="bar-item"><div class="bar-meta"><span>BdSL Video / WhatsApp Channel</span><span>14 (17%)</span></div><div class="bar-track" aria-hidden="true"><div class="bar-fill plum" style="width:39%"></div></div></li>
+              <li class="bar-item"><div class="bar-meta"><span>Accessible Feedback Box (Braille / Easy-Read)</span><span>9 (11%)</span></div><div class="bar-track" aria-hidden="true"><div class="bar-fill rust" style="width:25%"></div></div></li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 4: DQA MONITOR & 7-DAY OPERATIONAL STABILITY (TOR SEC. 4)       -->
+    <!-- =================================================================== -->
+    <section id="panel-dqa" class="tabpanel" role="tabpanel" aria-labelledby="tab-dqa" hidden>
+      <div class="kpi-grid">
+        <article class="kpi-card teal-card">
+          <h3 class="kpi-label">Snapshot Reconciliation Variance</h3>
+          <p class="kpi-value">0.00%</p>
+          <p class="kpi-note">Power BI totals matched against frozen Kobo/Excel source snapshot</p>
+          <span class="badge badge-ok">TOR &sect;4 Criterion 2 Passed</span>
+        </article>
+        <article class="kpi-card">
+          <h3 class="kpi-label">WG-SS / CFM Completeness</h3>
+          <p class="kpi-value">99.4%</p>
+          <p class="kpi-note">Mandatory XLSForm age-routed fields completed without skip error</p>
+          <span class="badge badge-ok">Threshold: &gt;= 98%</span>
+        </article>
+        <article class="kpi-card">
+          <h3 class="kpi-label">Monthly 5% Field Back-Checks</h3>
+          <p class="kpi-value">5.8%</p>
+          <p class="kpi-note">Random phone/in-person verification across all active districts</p>
+          <span class="badge badge-navy">44 Records Audited</span>
+        </article>
+        <article class="kpi-card teal-card">
+          <h3 class="kpi-label">Fuzzy-Match Deduplication Queue</h3>
+          <p class="kpi-value">0 Pending</p>
+          <p class="kpi-note">Bangla/EN name + birth year + union fuzzy review cleared</p>
+          <span class="badge badge-ok">12 Potential Duplicates Merged</span>
+        </article>
+      </div>
+
+      <div class="card">
+        <h2>TOR &sect;4 Criterion 5: 7-Day Automated Refresh Stability Log (Frozen Final Model)</h2>
+        <p style="margin-top:0; font-size:0.9rem; color:var(--muted);">
+          Demonstrates how DCF MEAL staff monitor scheduled SharePoint &rarr; Power BI Service refreshes (6 runs/day, within Power BI Pro's 8/day limit) with zero design-caused failures across 7 consecutive calendar days prior to handover.
+        </p>
+        <div class="stability-grid" role="list" aria-label="Seven consecutive days of automated refresh stability">
+          <div class="day-pill" role="listitem"><strong>Day 1</strong><span>6/6 Refreshes OK<br />0 Errors | 42s avg</span></div>
+          <div class="day-pill" role="listitem"><strong>Day 2</strong><span>6/6 Refreshes OK<br />0 Errors | 39s avg</span></div>
+          <div class="day-pill" role="listitem"><strong>Day 3</strong><span>6/6 Refreshes OK<br />0 Errors | 44s avg</span></div>
+          <div class="day-pill" role="listitem"><strong>Day 4</strong><span>6/6 Refreshes OK<br />0 Errors | 41s avg</span></div>
+          <div class="day-pill" role="listitem"><strong>Day 5</strong><span>6/6 Refreshes OK<br />0 Errors | 40s avg</span></div>
+          <div class="day-pill" role="listitem"><strong>Day 6</strong><span>6/6 Refreshes OK<br />0 Errors | 43s avg</span></div>
+          <div class="day-pill" role="listitem"><strong>Day 7</strong><span>6/6 Refreshes OK<br />0 Errors | 41s avg</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Automated Data Quality Exception Rules (Power Query &amp; Kobo Validation)</h2>
+        <div class="table-wrap">
           <table>
-            <caption id="tbl1-cap">Accessible Data Table: Participants by Functioning Domain (Small-Cell n &lt; 5 Suppression Active)</caption>
-            <thead>
-              <tr>
-                <th scope="col" id="t1-h1">Functioning Domain / Age Standard</th>
-                <th scope="col" class="num" id="t1-h2">Reported Count</th>
-                <th scope="col" id="t1-h3">Privacy Rule Status</th>
-              </tr>
-            </thead>
-            <tbody id="tbl1-body"></tbody>
+            <caption>Active Data Hygiene Checks Enforced Before Power BI Load</caption>
+            <thead><tr><th scope="col">DQA Rule ID</th><th scope="col">Check Logic</th><th scope="col">Action Triggered</th><th scope="col">Current Flagged</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">DQA-01</th><td>Age 0 to 1 inadvertently assigned WG-SS adult score</td><td>Auto-reclassify to <code>NOT_CLASSIFIED_UNDER_2</code> &amp; flag enumerator</td><td class="num">0</td></tr>
+              <tr><th scope="row">DQA-02</th><td>Missing Caregiver Consent or Child Assent for Age 5 to 17</td><td>Quarantine record in Staging; exclude from Power BI Gold layer</td><td class="num">0</td></tr>
+              <tr><th scope="row">DQA-03</th><td>Direct PII column (Name/Phone/NID) detected in Power BI source</td><td>Hard Power Query schema block; alert MEAL Admin</td><td class="num">0</td></tr>
+              <tr><th scope="row">DQA-04</th><td>Fuzzy duplicate (Normalised Bangla Name + Birth Year + Union &gt;= 85%)</td><td>Route to MEAL Officer manual review queue before HMAC key issue</td><td class="num">0</td></tr>
+            </tbody>
           </table>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section class="card" aria-labelledby="chart2-heading">
-        <div class="chart-header">
-          <h2 id="chart2-heading" style="border:none; padding:0; margin:0;">Project Module Roll-Up vs. Central Master</h2>
-          <button type="button" class="btn btn-secondary" id="toggle-tbl2" aria-expanded="false" aria-controls="tbl2-wrap">
-            Show Accessible Data Table
-          </button>
-        </div>
-        <p id="chart2-desc" style="margin-top:0; font-size:0.9rem; color:var(--muted);">
-          Demonstrates multi-project deduplication: beneficiaries enrolled in two modules are counted once in the Central Master.
+    <!-- =================================================================== -->
+    <!-- TAB 5: 12-FIELD INDICATOR REFERENCE SHEET (IRS) EXPLORER            -->
+    <!-- =================================================================== -->
+    <section id="panel-irs" class="tabpanel" role="tabpanel" aria-labelledby="tab-irs" hidden>
+      <div class="card">
+        <h2>Interactive 12-Field Indicator Reference Sheet (IRS) Inspector</h2>
+        <p style="margin-top:0; font-size:0.92rem;">
+          Every organisational indicator in DCF's revised MEAL Plan is governed by a standardised 12-field IRS so staff turnover never creates formula drift or inconsistent disaggregation.
         </p>
-        <ul class="bar-list" id="chart2-bars" role="img" aria-label="Bar chart comparing individual project module totals with deduplicated organisational total"></ul>
-        <div id="tbl2-wrap" class="table-wrap hidden">
+        <div class="field" style="max-width:520px; margin-bottom:14px;">
+          <label for="irs-select">Select Organisational Indicator to Inspect All 12 Fields:</label>
+          <select id="irs-select"></select>
+        </div>
+        <div class="table-wrap">
           <table>
-            <caption id="tbl2-cap">Accessible Data Table: Project Module Counts vs. Deduplicated Organisational Total</caption>
-            <thead>
-              <tr>
-                <th scope="col" id="t2-h1">Module / Roll-Up Level</th>
-                <th scope="col" class="num" id="t2-h2">Participants</th>
-                <th scope="col" class="num" id="t2-h3">Target</th>
-                <th scope="col" class="num" id="t2-h4">Achievement (%)</th>
-              </tr>
-            </thead>
-            <tbody id="tbl2-body"></tbody>
+            <caption id="irs-caption">12-Field Indicator Reference Sheet Specification</caption>
+            <thead><tr><th scope="col" style="width:28%;">IRS Field (#1 to #12)</th><th scope="col">Standardised Specification</th></tr></thead>
+            <tbody id="irs-body"></tbody>
           </table>
         </div>
-      </section>
-    </div>
-
-    <!-- SECTION 4: KEYBOARD & ACCESSIBILITY TECHNICAL ARTIFACTS -->
-    <section class="card" aria-labelledby="a11y-heading">
-      <h2 id="a11y-heading">Keyboard Navigation &amp; Companion Engineering Artifacts</h2>
-      <details>
-        <summary id="kb-summary">Keyboard Shortcuts &amp; Screen-Reader Verification Guide (Power BI &amp; Web)</summary>
-        <ul>
-          <li><strong>Tab / Shift + Tab:</strong> Move sequentially across Skip Link, Language Toggle, Slicers, KPI Cards, Chart Data Table Toggles, and Table Cells.</li>
-          <li><strong>Enter / Space:</strong> Activate language switch, Reset button, or "Show Accessible Data Table" toggles (mirroring Power BI's <code>Alt + Shift + F11</code> Show Data Table command).</li>
-          <li><strong>Arrow Keys (inside Slicers):</strong> Change Project Module, Gender, or Disability filters; the ARIA Live Region announces updated figures automatically.</li>
-          <li><strong>Small-Cell Privacy Test:</strong> Select <em>Hijra / Gender-Diverse</em> or <em>Infants Ages 0 to 1</em> in the slicers above to observe live <code>&lt;5 (Suppressed)</code> protection across KPIs and charts.</li>
-        </ul>
-      </details>
-      <p style="margin-bottom:0; margin-top:12px; font-size:0.92rem;">
-        <strong>Included Repository Artifacts:</strong>
-        <code>powerbi/DCF_Accessible_Theme_WCAG_AA.json</code> (importable Power BI theme) |
-        <code>powerbi/DAX_Accessible_MEAL_Measures.dax</code> (DistinctCount, WG-SS Bridge, n&lt;5, Dynamic Alt-Text, RLS) |
-        <code>kobo/Inclusive_MEAL_WGSS_CFM_Bilingual_XLSForm.xlsx</code> (TalkBack-safe bilingual XLSForm) |
-        <code>ACCESSIBILITY_STATEMENT.md</code> (WCAG 2.1 AA Conformance &amp; Contrast Audit).
-      </p>
+      </div>
     </section>
   </main>
 
   <footer>
     <div class="container">
       <strong>Debbrata Kumar Adhikary</strong> | Organisational MEAL &amp; Microsoft Power BI Data Architect |
-      Built with semantic HTML5, verified WCAG AAA/AA contrast (&gt;= 7.6:1), <code>Noto Sans Bengali</code> / <code>Nirmala UI</code> typography, and zero third-party tracking.
+      Companion Artifacts: <code>powerbi/DCF_Accessible_Theme_WCAG_AA.json</code> | <code>powerbi/DAX_Accessible_MEAL_Measures.dax</code> | <code>kobo/Inclusive_MEAL_WGSS_CFM_Bilingual_XLSForm.xlsx</code> | <code>ACCESSIBILITY_STATEMENT.md</code>
     </div>
   </footer>
 
   <script>
-    // Synthetic illustrative records (each has unique HMAC_Key so multi-module overlap deduplicates accurately!)
+    // =========================================================================
+    // 1. SYNTHETIC MULTI-PROJECT DATASET (WITH REALISTIC OVERLAP & SMALL CELLS)
+    // =========================================================================
     const RECORDS = [
-      // SWOCCHAR + overlaps (Women & Girls with Disabilities focus)
-      ...Array.from({length: 145}, (_, i) => ({id: `P${1000+i}`, mod: "swocchar", gender: "female", status: "pwd", domain: "seeing", leader: i < 98})),
-      ...Array.from({length: 120}, (_, i) => ({id: `P${1200+i}`, mod: "swocchar", gender: "female", status: "pwd", domain: "mobility", leader: i < 82})),
-      ...Array.from({length: 76},  (_, i) => ({id: `P${1400+i}`, mod: "swocchar", gender: "female", status: "pwd", domain: "hearing", leader: i < 48})),
-      ...Array.from({length: 54},  (_, i) => ({id: `P${1500+i}`, mod: "swocchar", gender: "female", status: "pwd", domain: "cfm_5_17", leader: i < 31})),
-      ...Array.from({length: 38},  (_, i) => ({id: `P${1600+i}`, mod: "swocchar", gender: "female", status: "nonpwd", domain: "none", leader: i < 24})),
-      ...Array.from({length: 22},  (_, i) => ({id: `P${1700+i}`, mod: "swocchar", gender: "male", status: "pwd", domain: "mobility", leader: i < 12})),
-      ...Array.from({length: 4},   (_, i) => ({id: `P${1750+i}`, mod: "swocchar", gender: "diverse", status: "pwd", domain: "communicating", leader: i < 3})), // n=4 triggers suppression!
-      // Education Module (includes 40 participants ALSO in SWOCCHAR to prove deduplication!)
-      ...Array.from({length: 40},  (_, i) => ({id: `P${1000+i}`, mod: "education", gender: "female", status: "pwd", domain: "seeing", leader: true})),
-      ...Array.from({length: 92},  (_, i) => ({id: `P${2000+i}`, mod: "education", gender: "female", status: "pwd", domain: "cfm_5_17", leader: i < 55})),
-      ...Array.from({length: 68},  (_, i) => ({id: `P${2200+i}`, mod: "education", gender: "male", status: "pwd", domain: "cfm_5_17", leader: i < 38})),
-      ...Array.from({length: 26},  (_, i) => ({id: `P${2300+i}`, mod: "education", gender: "female", status: "pwd", domain: "cfm_2_4", leader: false})),
-      ...Array.from({length: 19},  (_, i) => ({id: `P${2400+i}`, mod: "education", gender: "female", status: "nonpwd", domain: "none", leader: i < 11})),
-      ...Array.from({length: 3},   (_, i) => ({id: `P${2450+i}`, mod: "education", gender: "female", status: "infant", domain: "infant_0_1", leader: false})), // n=3 triggers suppression!
-      // Community Rights & Legal Aid Module (includes 25 participants ALSO in SWOCCHAR!)
-      ...Array.from({length: 25},  (_, i) => ({id: `P${1200+i}`, mod: "rights", gender: "female", status: "pwd", domain: "mobility", leader: true})),
-      ...Array.from({length: 88},  (_, i) => ({id: `P${3000+i}`, mod: "rights", gender: "female", status: "pwd", domain: "mobility", leader: i < 61})),
-      ...Array.from({length: 46},  (_, i) => ({id: `P${3100+i}`, mod: "rights", gender: "male", status: "pwd", domain: "hearing", leader: i < 24})),
-      ...Array.from({length: 34},  (_, i) => ({id: `P${3200+i}`, mod: "rights", gender: "female", status: "nonpwd", domain: "none", leader: i < 22})),
-      ...Array.from({length: 3},   (_, i) => ({id: `P${3250+i}`, mod: "rights", gender: "diverse", status: "nonpwd", domain: "none", leader: i < 2}))
+      // SWOCCHAR Module (Dhaka Urban + Khulna Rural + Sylhet Haor + Kurigram Char)
+      ...Array.from({length: 110}, (_, i) => ({id:`P${1000+i}`, mod:"swocchar", geo: i<55?"dhaka_urban":"khulna_rural", gender:"female", status:"pwd", domain:"seeing", ptype:"direct_pwd", leader:i<76, safe:i<92})),
+      ...Array.from({length: 96},  (_, i) => ({id:`P${1200+i}`, mod:"swocchar", geo: i<48?"khulna_rural":"kurigram_char", gender:"female", status:"pwd", domain:"mobility", ptype:"direct_pwd", leader:i<65, safe:i<78})),
+      ...Array.from({length: 64},  (_, i) => ({id:`P${1400+i}`, mod:"swocchar", geo: i<34?"dhaka_urban":"sylhet_haor", gender:"female", status:"pwd", domain:"hearing", ptype:"direct_pwd", leader:i<41, safe:i<52})),
+      ...Array.from({length: 52},  (_, i) => ({id:`P${1500+i}`, mod:"swocchar", geo: i<28?"khulna_rural":"dhaka_urban", gender:"female", status:"pwd", domain:"cfm_5_17", ptype:"direct_pwd", leader:i<29, safe:i<44})),
+      ...Array.from({length: 44},  (_, i) => ({id:`P${1600+i}`, mod:"swocchar", geo: i<22?"dhaka_urban":"khulna_rural", gender:"female", status:"nonpwd", domain:"none", ptype:"caregiver", leader:i<28, safe:i<39})),
+      ...Array.from({length: 24},  (_, i) => ({id:`P${1700+i}`, mod:"swocchar", geo: i<14?"khulna_rural":"sylhet_haor", gender:"male", status:"pwd", domain:"mobility", ptype:"direct_pwd", leader:i<13, safe:i<20})),
+      ...Array.from({length: 18},  (_, i) => ({id:`P${1730+i}`, mod:"swocchar", geo:"dhaka_urban", gender:"male", status:"nonpwd", domain:"none", ptype:"community", leader:i<6, safe:i<15})),
+      ...Array.from({length: 4},   (_, i) => ({id:`P${1760+i}`, mod:"swocchar", geo:"dhaka_urban", gender:"diverse", status:"pwd", domain:"communicating", ptype:"direct_pwd", leader:i<3, safe:i<3})), // n=4 triggers suppression!
+
+      // Inclusive Education Module (Includes 45 overlap IDs from SWOCCHAR -> tests deduplication!)
+      ...Array.from({length: 45},  (_, i) => ({id:`P${1000+i}`, mod:"education", geo: i<25?"dhaka_urban":"khulna_rural", gender:"female", status:"pwd", domain:"seeing", ptype:"direct_pwd", leader:true, safe:true})),
+      ...Array.from({length: 84},  (_, i) => ({id:`P${2000+i}`, mod:"education", geo: i<44?"khulna_rural":"sylhet_haor", gender:"female", status:"pwd", domain:"cfm_5_17", ptype:"direct_pwd", leader:i<49, safe:i<71})),
+      ...Array.from({length: 62},  (_, i) => ({id:`P${2200+i}`, mod:"education", geo: i<32?"dhaka_urban":"kurigram_char", gender:"male", status:"pwd", domain:"cfm_5_17", ptype:"direct_pwd", leader:i<34, safe:i<51})),
+      ...Array.from({length: 28},  (_, i) => ({id:`P${2300+i}`, mod:"education", geo: i<16?"khulna_rural":"dhaka_urban", gender:"female", status:"pwd", domain:"cfm_2_4", ptype:"direct_pwd", leader:false, safe:i<25})),
+      ...Array.from({length: 36},  (_, i) => ({id:`P${2400+i}`, mod:"education", geo: i<20?"khulna_rural":"sylhet_haor", gender:"female", status:"nonpwd", domain:"none", ptype:"caregiver", leader:i<21, safe:i<31})),
+      ...Array.from({length: 3},   (_, i) => ({id:`P${2460+i}`, mod:"education", geo:"kurigram_char", gender:"female", status:"infant", domain:"infant_0_1", ptype:"direct_pwd", leader:false, safe:true})), // n=3 triggers suppression!
+
+      // Community Rights & Legal Aid Module (Includes 30 overlap IDs from SWOCCHAR -> tests deduplication!)
+      ...Array.from({length: 30},  (_, i) => ({id:`P${1200+i}`, mod:"rights", geo: i<18?"khulna_rural":"kurigram_char", gender:"female", status:"pwd", domain:"mobility", ptype:"direct_pwd", leader:true, safe:true})),
+      ...Array.from({length: 78},  (_, i) => ({id:`P${3000+i}`, mod:"rights", geo: i<40?"khulna_rural":"dhaka_urban", gender:"female", status:"pwd", domain:"mobility", ptype:"direct_pwd", leader:i<54, safe:i<65})),
+      ...Array.from({length: 42},  (_, i) => ({id:`P${3100+i}`, mod:"rights", geo: i<22?"sylhet_haor":"kurigram_char", gender:"male", status:"pwd", domain:"hearing", ptype:"direct_pwd", leader:i<22, safe:i<34})),
+      ...Array.from({length: 30},  (_, i) => ({id:`P${3200+i}`, mod:"rights", geo: i<15?"khulna_rural":"dhaka_urban", gender:"female", status:"nonpwd", domain:"none", ptype:"community", leader:i<16, safe:i<26})),
+      ...Array.from({length: 3},   (_, i) => ({id:`P${3260+i}`, mod:"rights", geo:"sylhet_haor", gender:"diverse", status:"nonpwd", domain:"none", ptype:"community", leader:i<2, safe:i<2}))
+    ];
+
+    const QUAL_STORIES = [
+      {
+        id: "OH-01", quarter: "Q4 2026", domain: "governance",
+        title_en: "Union Parishad Standing Committee Seat & Accessible Budget Line Secured",
+        title_bn: "ইউনিয়ন পরিষদ স্থায়ী কমিটিতে প্রতিনিধিত্ব ও অ্যাক্সেসিবল বাজেট বরাদ্দ অর্জন",
+        outcome_en: "Following participatory budget advocacy led by 14 women with disabilities in Satkhira, the Union Parishad formally adopted a voting seat on the Social Welfare Standing Committee and allocated BDT 180,000 for wheelchair ramps and accessible toilets at two community clinics.",
+        outcome_bn: "সাতক্ষীরায় ১৪ জন প্রতিবন্ধী নারীর অংশগ্রহণমূলক বাজেট অ্যাডভোকেসির ফলে ইউনিয়ন পরিষদ সামাজিক কল্যাণ স্থায়ী কমিটিতে ভোটাধিকারসহ আসন অনুমোদন করে এবং দুটি কমিউনিটি ক্লিনিকে হুইলচেয়ার র‍্যাম্প ও অ্যাক্সেসিবল টয়লেটের জন্য ১,৮০,০০০ টাকা বরাদ্দ দেয়।",
+        quote_en: "\"Earlier we were only called to sign attendance sheets on International Disability Day. Today our motion was recorded in the official budget minutes.\"",
+        quote_bn: "\"আগে শুধু প্রতিবন্ধী দিবসে উপস্থিতি খাতায় সই করতে ডাকা হতো। আজ আমাদের প্রস্তাব অফিসিয়াল বাজেট কার্যবিবরণীতে লিপিবদ্ধ হয়েছে।\"",
+        contrib: "SWOCCHAR Feminist Leadership Coaching + Participatory Budget Brief",
+        verify: "Signed Union Parishad Resolution Copy & Constituency Verification (Nov 2026)"
+      },
+      {
+        id: "OH-02", quarter: "Q3 2026", domain: "access",
+        title_en: "Upazila Health Complex Designates BdSL-Trained Maternal Helpdesk Focal Point",
+        title_bn: "উপজেলা স্বাস্থ্য কমপ্লেক্সে ইশারা ভাষায় (BdSL) দক্ষ মাতৃস্বাস্থ্য ফোকাল পয়েন্ট নিয়োগ",
+        outcome_en: "After deaf women's peer focus groups documented communication barriers during antenatal visits, the Upazila Health & Family Planning Officer designated a nurse trained in basic Bangla Sign Language (BdSL) and installed visual pictograms in the maternal wing.",
+        outcome_bn: "বাক ও শ্রবণ প্রতিবন্ধী নারীদের পিয়ার ফোকাস গ্রুপের তথ্যের ভিত্তিতে উপজেলা স্বাস্থ্য কর্মকর্তা মাতৃস্বাস্থ্য বিভাগে প্রাথমিক বাংলা ইশারা ভাষায় (BdSL) প্রশিক্ষিত নার্স ও ভিজ্যুয়াল পিকটোগ্রাম চালু করেন।",
+        quote_en: "\"For the first time I could ask questions about my own prenatal care without relying on a male relative to interpret private medical symptoms.\"",
+        quote_bn: "\"প্রথমবারের মতো কোনো পুরুষ আত্মীয়ের ওপর নির্ভর না করেই আমি নিজের মাতৃস্বাস্থ্য নিয়ে সরাসরি প্রশ্ন করতে পেরেছি।\"",
+        contrib: "Peer Data Collector Accessibility Audit + Joint OPD-Hospital Dialogue",
+        verify: "Hospital Circular & Follow-up Patient Exit Interviews (Sep 2026)"
+      },
+      {
+        id: "OH-03", quarter: "Q2 2026", domain: "safety",
+        title_en: "Confidential Peer-Led CFRM Pathway Increases Safe Reporting Among Adolescent Girls",
+        title_bn: "পিয়ার-ভিত্তিক গোপনীয় CFRM চ্যানেল কিশোরীদের নিরাপদ অভিযোগে আস্থা বাড়িয়েছে",
+        outcome_en: "Introducing trained women-with-disabilities peer focal points and a BdSL video feedback channel alongside strict n < 5 reporting privacy lifted adolescent girls' confidence in safe complaint handling from 54% at baseline to 86% at midline.",
+        outcome_bn: "প্রশিক্ষিত প্রতিবন্ধী নারী পিয়ার ফোকাল পয়েন্ট, ইশারা ভাষার ভিডিও চ্যানেল এবং কঠোর n < 5 গোপনীয়তা চালুর পর কিশোরীদের নিরাপদ অভিযোগ ব্যবস্থায় আস্থা বেসলাইনের ৫৪% থেকে ৮৬%-এ উন্নীত হয়েছে।",
+        quote_en: "\"Knowing that my name never appears on any dashboard or office chart gave me the courage to speak up about harassment on the school road.\"",
+        quote_bn: "\"কোনো ড্যাশবোর্ড বা অফিসের তালিকায় আমার নাম যাবে না — এই নিশ্চয়তাই আমাকে স্কুলের রাস্তায় হয়রানির বিরুদ্ধে কথা বলার সাহস দিয়েছে।\"",
+        contrib: "Isolated CFRM Kobo Project + Peer Focal Point Training (Model B Firewall)",
+        verify: "Midline Common Core Survey + Quarterly Sense-Making Minutes (Jun 2026)"
+      }
+    ];
+
+    const LEARNING_LOG = [
+      {
+        q: "Q3 2026 | Power BI Gender x Setting Slicer showed 31% lower digital training retention in Char areas",
+        barrier: "Women with disabilities in riverine char unions lacked personal smartphones and faced evening load-shedding during online calls.",
+        adapt: "Shifted to daytime offline KoboCollect peer-assisted hubs + solar-charged shared tablets managed by local women leaders.",
+        format: "Bangla Easy-Read 1-Pager + 3-Min Audio Brief + BdSL Community Meeting",
+        status: "Implemented & Verified"
+      },
+      {
+        q: "Q2 2026 | CFM 5 to 17 disaggregation flagged high school dropout among girls with hearing/speech difficulties",
+        barrier: "Classroom seating, absence of BdSL visual aids, and stigma from peers created silent exclusion even where enrolment looked high.",
+        adapt: "Added School Accessibility Mini-Audit to Education Module and co-trained 18 local teachers with OPD facilitators.",
+        format: "Accessible Large-Print School Brief + Parent-Teacher BdSL Forum",
+        status: "In Progress (Q4 Follow-Up)"
+      },
+      {
+        q: "Q1 2026 | Early DQA audit found 8% duplicate entries across SWOCCHAR and Legal Aid Excel trackers",
+        barrier: "Bangla name spelling variations ('Shapla'/'Sapla') broke exact-match Excel VLOOKUP formulas across project teams.",
+        adapt: "Deployed offline Unique ID blocks (DCF-DIST-YY-SEQ) + Power Query fuzzy match + HMAC-SHA256 Master Registry key.",
+        format: "MEAL Staff Accessible SOP & Bangla Video Walkthrough",
+        status: "Closed (0% Variance)"
+      }
+    ];
+
+    const IRS_DATA = [
+      {
+        code: "ORG-IMP-01",
+        title: "% of women and girls with disabilities reporting increased autonomous household and public decision-making",
+        fields: [
+          ["1. Indicator Code", "ORG-IMP-01"],
+          ["2. Indicator Title", "% of women and girls with disabilities reporting increased autonomous household and public decision-making"],
+          ["3. Strategic Objective / ToC Link", "Strategic Goal 1: Substantive Feminist Empowerment & Agency of Women/Girls with Disabilities"],
+          ["4. Operational Definition", "Proportion of women/girls with disabilities (identified via WG-SS 18+ or CFM 5-17) scoring >= 1-point positive net shift across >= 3 of 5 standardised Common Core Empowerment items (mobility choice, household spending voice, bodily autonomy, public speaking, leadership participation)."],
+          ["5. Calculation Formula", "(Distinct HMAC_Keys of women/girls with disabilities achieving positive pre/post delta / Total deduplicated women/girls with disabilities assessed at baseline and follow-up) x 100"],
+          ["6. Project-to-Org Roll-Up Rule", "Standardised Common Core Question Set embedded identically across SWOCCHAR and all empowerment modules; Master computes DistinctCount ratio (never averages disparate project surveys)."],
+          ["7. Mandatory Disaggregation", "Sex/Gender, Age Band (15-17, 18-24, 25-59, 60+), WG-SS/CFM Domain, Setting (Urban/Rural/Char/Haor), Marital Status, Ethnic Minority"],
+          ["8. Data Source & Kobo Tool Code", "KoboToolbox Bilingual Empowerment Cohort Tool (KOBO-EMP-02) staged in SharePoint -> Power BI Model A"],
+          ["9. Collection Frequency", "Baseline, Midline (Annual), and Endline"],
+          ["10. Baseline & Target", "Baseline: 34% (confirmed in D1) | End-of-Strategy Target: >= 65%"],
+          ["11. Data Quality Check Rule", "Paired HMAC_Key baseline-to-follow-up match check; 5% telephone/in-person back-check; n < 5 small-cell suppression enforced"],
+          ["12. Responsible Staff Role", "MEAL Officer (compilation & DQA) | Programme Manager (validation) | Constituency Sense-Making Panel (interpretation)"]
+        ]
+      },
+      {
+        code: "ORG-OUT-04",
+        title: "Unique individuals participating in DCF rights, leadership, education, or advocacy programmes (Deduplicated)",
+        fields: [
+          ["1. Indicator Code", "ORG-OUT-04"],
+          ["2. Indicator Title", "Unique individuals participating in DCF rights, leadership, education, or advocacy programmes (Deduplicated)"],
+          ["3. Strategic Objective / ToC Link", "Cross-Cutting Organisational Reach & Inclusion Mandate (Parent-Child Master Framework)"],
+          ["4. Operational Definition", "Count of distinct individuals participating in >= 1 verified DCF activity across any active Project Module during the reporting period, deduplicated across projects using deterministic HMAC-SHA256 key."],
+          ["5. Calculation Formula", "DISTINCTCOUNT(Fact_Activity_Attendance[Participant_HMAC_Key])"],
+          ["6. Project-to-Org Roll-Up Rule", "Summed within each Project Module; automatically deduplicated via DistinctCount at Central Organisational Master level so multi-project participants are never double-counted."],
+          ["7. Mandatory Disaggregation", "Participant_Type (Direct PWD vs. Caregiver vs. Community/Duty-Bearer), Sex/Gender, Age Band (0-1, 2-4, 5-17, 18-24, 25-59, 60+), WG-SS (18+) / CFM (2-17) / Not Classified (0-1), District & Setting"],
+          ["8. Data Source & Kobo Tool Code", "KoboToolbox Linear Bilingual Intake Form (KOBO-INT-01) + Validated Activity Attendance Logs"],
+          ["9. Collection Frequency", "Continuous capture; automated SharePoint sync 6x daily; Monthly & Quarterly reporting"],
+          ["10. Baseline & Target", "Annual Organisational Target: 850 Unique Participants (>= 60% women & girls with disabilities)"],
+          ["11. Data Quality Check Rule", "Unique Field ID format regex check; Power Query fuzzy-match duplicate queue; 0.00% snapshot reconciliation variance"],
+          ["12. Responsible Staff Role", "Field Officers / Peer Data Collectors (intake) | MEAL Lead (Master Registry custody & monthly DQA sign-off)"]
+        ]
+      },
+      {
+        code: "ORG-CFRM-01",
+        title: "Total CFRM cases logged, % resolved within SLA turnaround days, and distribution by category (Model B)",
+        fields: [
+          ["1. Indicator Code", "ORG-CFRM-01"],
+          ["2. Indicator Title", "Total CFRM cases logged, % resolved within SLA turnaround days, and distribution by category"],
+          ["3. Strategic Objective / ToC Link", "Accountability to Affected Populations & Zero-Tolerance Safeguarding Governance"],
+          ["4. Operational Definition", "Pre-aggregated monthly counts of community feedback/complaints logged via all accessible DCF channels and percentage closed within prescribed SLA days (24h immediate referral for safeguarding; 10 workdays standard)."],
+          ["5. Calculation Formula", "(Monthly Cases Closed Within SLA / Total Monthly Cases Logged) x 100, ingested strictly as pre-aggregated summaries into isolated Model B"],
+          ["6. Project-to-Org Roll-Up Rule", "Aggregated monthly by Safeguarding Focal Point from isolated CFRM Kobo project; zero raw case rows ever enter Power BI."],
+          ["7. Mandatory Disaggregation", "Month, Project Module, Accessible Intake Channel, Category (Zero PII; n < 5 suppression mandatory)"],
+          ["8. Data Source & Kobo Tool Code", "Isolated Restricted CFRM Kobo Project -> Monthly Pre-Aggregated CSV -> Executive Workspace Model B"],
+          ["9. Collection Frequency", "Continuous logging; Monthly Executive Dashboard update"],
+          ["10. Baseline & Target", "Target: >= 90% standard cases resolved within SLA; 100% safeguarding referrals triggered within 24 hours"],
+          ["11. Data Quality Check Rule", "Zero-PII schema gate; mandatory n < 5 cell suppression; Dual-Admin access audit of isolated Executive Workspace"],
+          ["12. Responsible Staff Role", "Safeguarding Focal Point (isolated intake & anonymised aggregation) | Executive Director (Model B review)"]
+        ]
+      }
     ];
 
     const I18N = {
       en: {
         lang: "en",
         skip: "Skip to main content",
-        title: "Inclusive Organisational MEAL Dashboard Prototype (WCAG 2.1 AA)",
-        subtitle: "Architecture Sample: Debbrata Kumar Adhikary | Model A (Programme) + Model B (CFRM Firewall)",
-        filtersHeading: "Interactive Slicers & Screen-Reader Live Summary",
-        lblProject: "Project Module",
-        lblGender: "Gender Disaggregation",
-        lblDisability: "Disability Status (WG-SS 18+ / CFM 2 to 17)",
-        reset: "Reset All Filters",
-        kpiHeading: "Core Organisational Indicators (Parent-Child Roll-Up)",
-        kpi1: "Unique Participants (Deduplicated)",
-        kpi2: "Women & Girls with Disabilities",
-        kpi3: "Active Leadership Roles Held",
-        kpi4: "CFRM Resolved Within SLA (Model B)",
-        chart1: "WG-SS (18+) & CFM (2 to 17) Functional Domains",
-        chart2: "Project Module Roll-Up vs. Central Master",
-        showTbl: "Show Accessible Data Table",
-        hideTbl: "Hide Accessible Data Table",
+        title: "Inclusive Organisational MEAL System Prototype (WCAG 2.1 Level AA)",
+        subtitle: "Debbrata Kumar Adhikary | Unified Parent-Child MEAL, Feminist Outcomes, Two-Model Safeguarding Firewall & Kobo/Power BI Architecture",
         suppressed: "<5 (Suppressed)",
         privacySafe: "Safe (n >= 5)",
         privacyMasked: "Suppressed (n < 5)",
@@ -633,33 +1129,24 @@
           cfm_2_4: "CFM (Ages 2 to 4): Early Childhood",
           infant_0_1: "Ages 0 to 1: Not Classified (Under Age 2)"
         },
+        geos: {
+          dhaka_urban: "Dhaka (Urban / Peri-Urban)",
+          khulna_rural: "Khulna / Satkhira (Rural / Coastal)",
+          sylhet_haor: "Sylhet / Sunamganj (Haor)",
+          kurigram_char: "Kurigram (Char / Riverine)"
+        },
         modules: {
           swocchar: "SWOCCHAR Module",
           education: "Inclusive Education Module",
           rights: "Community Rights Module",
           master: "Central Master (Deduplicated Unique)"
-        },
-        summaryPrefix: "Live Screen-Reader Summary (Dynamic Alt-Text): "
+        }
       },
       bn: {
         lang: "bn",
         skip: "মূল বিষয়বস্তুতে যান",
-        title: "অন্তর্ভুক্তিমূলক প্রাতিষ্ঠানিক MEAL ড্যাশবোর্ড প্রোটোটাইপ (WCAG 2.1 AA)",
-        subtitle: "আর্কিটেকচার নমুনা: দেবব্রত কুমার অধিকারী | মডেল এ (প্রোগ্রাম) + মডেল বি (CFRM ফায়ারওয়াল)",
-        filtersHeading: "ইন্টারেক্টিভ ফিল্টার ও স্ক্রিন-রিডার লাইভ সারাংশ",
-        lblProject: "প্রকল্প মডিউল",
-        lblGender: "জেন্ডার বিভাজন",
-        lblDisability: "প্রতিবন্ধিতা অবস্থা (WG-SS ১৮+ / CFM ২ থেকে ১৭)",
-        reset: "ফিল্টার রিসেট করুন",
-        kpiHeading: "মূল প্রাতিষ্ঠানিক সূচক (প্যারেন্ট-চাইল্ড রোল-আপ)",
-        kpi1: "অনন্য অংশগ্রহণকারী (ডি-ডুপ্লিকেটেড)",
-        kpi2: "প্রতিবন্ধী নারী ও কন্যাশিশু",
-        kpi3: "সক্রিয় নেতৃত্বের ভূমিকা",
-        kpi4: "নির্ধারিত সময়ে CFRM নিষ্পত্তি (মডেল বি)",
-        chart1: "WG-SS (১৮+) ও CFM (২ থেকে ১৭) ফাংশনাল ডোমেইন",
-        chart2: "প্রকল্প মডিউল বনাম কেন্দ্রীয় মাস্টার রোল-আপ",
-        showTbl: "অ্যাক্সেসিবল ডেটা টেবিল দেখুন",
-        hideTbl: "ডেটা টেবিল লুকান",
+        title: "অন্তর্ভুক্তিমূলক প্রাতিষ্ঠানিক MEAL সিস্টেম প্রোটোটাইপ (WCAG 2.1 Level AA)",
+        subtitle: "দেবব্রত কুমার অধিকারী | প্যারেন্ট-চাইল্ড MEAL, নারীবাদী ফলাফল, টু-মডেল সেফগার্ডিং ফায়ারওয়াল ও Kobo/Power BI আর্কিটেকচার",
         suppressed: "<৫ (গোপনকৃত)",
         privacySafe: "সুরক্ষিত (n >= ৫)",
         privacyMasked: "সাপ্রেসড (n < ৫)",
@@ -672,17 +1159,23 @@
           cfm_2_4: "CFM (২ থেকে ৪ বছর): প্রারম্ভিক শৈশব",
           infant_0_1: "০ থেকে ১ বছর: শ্রেণিবদ্ধ নয় (২ বছরের নিচে)"
         },
+        geos: {
+          dhaka_urban: "ঢাকা (শহর / উপশহর)",
+          khulna_rural: "খুলনা / সাতক্ষীরা (গ্রামীণ / উপকূলীয়)",
+          sylhet_haor: "সিলেট / সুনামগঞ্জ (হাওর)",
+          kurigram_char: "কুড়িগ্রাম (চর / নদীবেষ্টিত)"
+        },
         modules: {
           swocchar: "স্বচ্ছর (SWOCCHAR) মডিউল",
           education: "অন্তর্ভুক্তিমূলক শিক্ষা মডিউল",
           rights: "কমিউনিটি অধিকার মডিউল",
           master: "কেন্দ্রীয় মাস্টার (অনন্য ডি-ডুপ্লিকেটেড)"
-        },
-        summaryPrefix: "স্ক্রিন-রিডার লাইভ সারাংশ (ডায়নামিক Alt-Text): "
+        }
       }
     };
 
     let currentLang = "en";
+    let currentRole = "ed";
 
     function fmtSafe(n) {
       if (n > 0 && n < 5) return I18N[currentLang].suppressed;
@@ -690,174 +1183,314 @@
     }
 
     function uniqueById(list) {
-      const map = new Map();
-      list.forEach(r => { if (!map.has(r.id)) map.set(r.id, r); });
-      return Array.from(map.values());
+      const m = new Map();
+      list.forEach(r => { if (!m.has(r.id)) m.set(r.id, r); });
+      return Array.from(m.values());
     }
 
-    function render() {
+    function getFilteredRecords() {
+      const fProj = document.getElementById("filter-project").value;
+      const fGeo  = currentRole === "field_khulna" ? "khulna_rural" : document.getElementById("filter-geo").value;
+      const fGen  = document.getElementById("filter-gender").value;
+      const fDis  = document.getElementById("filter-disability").value;
+      const fPt   = document.getElementById("filter-ptype").value;
+
+      return RECORDS.filter(r =>
+        (fProj === "all" || r.mod === fProj) &&
+        (fGeo  === "all" || r.geo === fGeo) &&
+        (fGen  === "all" || r.gender === fGen) &&
+        (fDis  === "all" || r.status === fDis) &&
+        (fPt   === "all" || r.ptype === fPt)
+      );
+    }
+
+    function applyRLSState() {
+      const geoSel = document.getElementById("filter-geo");
+      const execAllowed = document.getElementById("exec-allowed-view");
+      const execBlocked = document.getElementById("exec-blocked-view");
+      const lockBadge = document.getElementById("exec-lock-badge");
+
+      if (currentRole === "field_khulna") {
+        geoSel.value = "khulna_rural";
+        geoSel.disabled = true;
+      } else {
+        geoSel.disabled = false;
+      }
+
+      if (currentRole === "ed") {
+        execAllowed.classList.remove("hidden");
+        execBlocked.classList.add("hidden");
+        lockBadge.textContent = "Unlocked (ED)";
+      } else {
+        execAllowed.classList.add("hidden");
+        execBlocked.classList.remove("hidden");
+        lockBadge.textContent = "Locked (RLS)";
+        document.getElementById("blocked-role-name").textContent =
+          currentRole === "meal" ? "Programme & MEAL Staff (Model A Only)" : "Field Staff - Khulna Division (Model A RLS Locked)";
+      }
+    }
+
+    function renderProgramme() {
       const t = I18N[currentLang];
       document.documentElement.lang = t.lang;
-
-      // Update static labels
       document.getElementById("skip-link").textContent = t.skip;
       document.getElementById("app-title").textContent = t.title;
       document.getElementById("app-subtitle").textContent = t.subtitle;
-      document.getElementById("filters-heading").textContent = t.filtersHeading;
-      document.getElementById("lbl-project").textContent = t.lblProject;
-      document.getElementById("lbl-gender").textContent = t.lblGender;
-      document.getElementById("lbl-disability").textContent = t.lblDisability;
-      document.getElementById("btn-reset").textContent = t.reset;
-      document.getElementById("kpi-heading").textContent = t.kpiHeading;
-      document.getElementById("kpi1-lbl").textContent = t.kpi1;
-      document.getElementById("kpi2-lbl").textContent = t.kpi2;
-      document.getElementById("kpi3-lbl").textContent = t.kpi3;
-      document.getElementById("kpi4-lbl").textContent = t.kpi4;
-      document.getElementById("chart1-heading").textContent = t.chart1;
-      document.getElementById("chart2-heading").textContent = t.chart2;
 
-      const btn1 = document.getElementById("toggle-tbl1");
-      const btn2 = document.getElementById("toggle-tbl2");
-      btn1.textContent = btn1.getAttribute("aria-expanded") === "true" ? t.hideTbl : t.showTbl;
-      btn2.textContent = btn2.getAttribute("aria-expanded") === "true" ? t.hideTbl : t.showTbl;
-
-      const fProj = document.getElementById("filter-project").value;
-      const fGen  = document.getElementById("filter-gender").value;
-      const fDis  = document.getElementById("filter-disability").value;
-
-      const filtered = RECORDS.filter(r =>
-        (fProj === "all" || r.mod === fProj) &&
-        (fGen  === "all" || r.gender === fGen) &&
-        (fDis  === "all" || r.status === fDis)
-      );
-
+      const filtered = getFilteredRecords();
       const uniq = uniqueById(filtered);
       const totalUnique = uniq.length;
-      const womenPwd = uniq.filter(r => r.gender === "female" && r.status === "pwd").length;
-      const leaders = uniq.filter(r => r.leader).length;
+      const sumRawRows = filtered.length;
+      const overlapRemoved = sumRawRows - totalUnique;
 
-      const isSuppressedTotal = totalUnique > 0 && totalUnique < 5;
-      const pctWomenPwd = isSuppressedTotal || totalUnique === 0 ? (isSuppressedTotal ? t.suppressed : "0%") : `${Math.round((womenPwd / totalUnique) * 100)}%`;
-      const pctLeaders  = isSuppressedTotal || totalUnique === 0 ? (isSuppressedTotal ? t.suppressed : "0%") : `${Math.round((leaders / totalUnique) * 100)}%`;
+      const womenPwd = uniq.filter(r => r.gender === "female" && r.status === "pwd").length;
+      const leaders  = uniq.filter(r => r.leader).length;
+      const safeCnt  = uniq.filter(r => r.safe).length;
+
+      const supTot = totalUnique > 0 && totalUnique < 5;
+      const pctWP  = (supTot || totalUnique === 0) ? (supTot ? t.suppressed : "0%") : `${Math.round((womenPwd / totalUnique) * 100)}%`;
+      const pctLd  = (supTot || totalUnique === 0) ? (supTot ? t.suppressed : "0%") : `${Math.round((leaders / totalUnique) * 100)}%`;
+      const pctSf  = (supTot || totalUnique === 0) ? (supTot ? t.suppressed : "0%") : `${Math.round((safeCnt / totalUnique) * 100)}%`;
 
       document.getElementById("kpi1-val").textContent = fmtSafe(totalUnique);
-      document.getElementById("kpi2-val").textContent = pctWomenPwd;
-      document.getElementById("kpi3-val").textContent = pctLeaders;
+      document.getElementById("kpi1-badge").textContent = overlapRemoved > 0 ? `${overlapRemoved} Cross-Module Overlaps Deduplicated` : "Zero Double Counting";
+      document.getElementById("kpi2-val").textContent = pctWP;
+      document.getElementById("kpi3-val").textContent = pctLd;
+      document.getElementById("kpi4-val").textContent = pctSf;
 
-      // Dynamic ARIA Live Summary (Mirrors Power BI Dynamic DAX Alt-Text!)
-      const projText = document.getElementById("filter-project").selectedOptions[0].text;
+      const roleTxt = document.getElementById("role-switcher").selectedOptions[0].text;
       const summary = currentLang === "en"
-        ? `${t.summaryPrefix}Filtered view (${projText}) shows ${fmtSafe(totalUnique)} unique deduplicated participants, ${pctWomenPwd} women and girls with disabilities, ${pctLeaders} holding active leadership roles, and 92% CFRM cases resolved within SLA in isolated Model B.`
-        : `${t.summaryPrefix}নির্বাচিত ফিল্টারে (${projText}) মোট অনন্য অংশগ্রহণকারী ${fmtSafe(totalUnique)} জন, প্রতিবন্ধী নারী ও কন্যাশিশু ${pctWomenPwd}, সক্রিয় নেতৃত্বে ${pctLeaders}, এবং পৃথক মডেল বি-তে ৯২% CFRM অভিযোগ নির্ধারিত সময়ে নিষ্পত্তি হয়েছে।`;
+        ? `Dynamic Screen-Reader Summary [${roleTxt}]: ${fmtSafe(totalUnique)} unique deduplicated participants (${overlapRemoved} multi-project overlaps removed), ${pctWP} women and girls with disabilities, ${pctLd} holding substantive leadership roles, and ${pctSf} reporting safe service access.`
+        : `ডায়নামিক স্ক্রিন-রিডার সারাংশ [${roleTxt}]: মোট অনন্য অংশগ্রহণকারী ${fmtSafe(totalUnique)} জন (${overlapRemoved}টি দ্বৈত গণনা বাদ), প্রতিবন্ধী নারী ও কন্যাশিশু ${pctWP}, সক্রিয় নেতৃত্বে ${pctLd}, এবং নিরাপদ সেবাপ্রাপ্তি ${pctSf}।`;
       document.getElementById("dynamic-alt-text").textContent = summary;
 
       // Chart 1: Domains
       const domainKeys = ["seeing", "mobility", "hearing", "communicating", "cfm_5_17", "cfm_2_4", "infant_0_1"];
-      const domainData = domainKeys.map(dk => {
-        const cnt = uniq.filter(r => r.domain === dk).length;
-        return { key: dk, label: t.domains[dk], count: cnt };
-      }).filter(d => d.count > 0);
+      const domData = domainKeys.map(dk => ({
+        key: dk, label: t.domains[dk], count: uniq.filter(r => r.domain === dk).length
+      })).filter(d => d.count > 0);
+      const maxDom = Math.max(1, ...domData.map(d => d.count));
 
-      const maxDom = Math.max(1, ...domainData.map(d => d.count));
       const c1 = document.getElementById("chart1-bars");
       const tb1 = document.getElementById("tbl1-body");
       c1.innerHTML = ""; tb1.innerHTML = "";
-
-      if (domainData.length === 0) {
-        c1.innerHTML = `<li>${currentLang === "en" ? "No disability-domain records under current filter." : "বর্তমান ফিল্টারে কোনো প্রতিবন্ধিতা ডোমেইন রেকর্ড নেই।"}</li>`;
+      if (domData.length === 0) {
+        c1.innerHTML = `<li>No disability-domain records under current filter.</li>`;
       } else {
-        domainData.forEach((d, idx) => {
+        domData.forEach((d, idx) => {
           const sup = d.count > 0 && d.count < 5;
           const pctW = sup ? 8 : Math.max(6, Math.round((d.count / maxDom) * 100));
-          const cls = sup ? "suppressed" : (idx % 3 === 1 ? "teal" : (idx % 3 === 2 ? "rust" : ""));
-          c1.innerHTML += `
-            <li class="bar-item">
-              <div class="bar-meta"><span>${d.label}</span><span>${fmtSafe(d.count)}</span></div>
-              <div class="bar-track" aria-hidden="true"><div class="bar-fill ${cls}" style="width:${pctW}%"></div></div>
-            </li>`;
-          tb1.innerHTML += `
-            <tr>
-              <th scope="row">${d.label}</th>
-              <td class="num">${fmtSafe(d.count)}</td>
-              <td>${sup ? t.privacyMasked : t.privacySafe}</td>
-            </tr>`;
+          const cls = sup ? "suppressed" : (idx % 4 === 1 ? "teal" : (idx % 4 === 2 ? "rust" : (idx % 4 === 3 ? "plum" : "")));
+          c1.innerHTML += `<li class="bar-item"><div class="bar-meta"><span>${d.label}</span><span>${fmtSafe(d.count)}</span></div><div class="bar-track" aria-hidden="true"><div class="bar-fill ${cls}" style="width:${pctW}%"></div></div></li>`;
+          tb1.innerHTML += `<tr><th scope="row">${d.label}</th><td class="num">${fmtSafe(d.count)}</td><td>${sup ? t.privacyMasked : t.privacySafe}</td></tr>`;
         });
       }
       c1.setAttribute("aria-label", summary);
 
-      // Chart 2: Module Roll-Up vs Deduplicated Central Master
-      const modTargets = { swocchar: 480, education: 260, rights: 220, master: 850 };
-      const modRows = ["swocchar", "education", "rights"].map(m => {
-        const sub = uniqueById(filtered.filter(r => r.mod === m)).length;
-        return { key: m, label: t.modules[m], count: sub, target: modTargets[m], isMaster: false };
-      });
+      // Chart 2: Modules vs Master
+      const modTargets = { swocchar: 440, education: 270, rights: 220, master: 850 };
+      const modRows = ["swocchar", "education", "rights"].map(m => ({
+        key: m, label: t.modules[m], count: uniqueById(filtered.filter(r => r.mod === m)).length, target: modTargets[m], isMaster: false
+      }));
       modRows.push({ key: "master", label: t.modules.master, count: totalUnique, target: modTargets.master, isMaster: true });
-
       const maxMod = Math.max(1, ...modRows.map(m => m.count));
+
       const c2 = document.getElementById("chart2-bars");
       const tb2 = document.getElementById("tbl2-body");
       c2.innerHTML = ""; tb2.innerHTML = "";
-
       modRows.forEach(m => {
         const sup = m.count > 0 && m.count < 5;
         const pctW = sup ? 8 : Math.round((m.count / maxMod) * 100);
         const ach = sup ? t.suppressed : `${Math.round((m.count / m.target) * 100)}%`;
         const fillCls = sup ? "suppressed" : (m.isMaster ? "teal" : "");
-        c2.innerHTML += `
-          <li class="bar-item">
-            <div class="bar-meta"><span>${m.label}</span><span>${fmtSafe(m.count)} / ${m.target} (${ach})</span></div>
-            <div class="bar-track" aria-hidden="true"><div class="bar-fill ${fillCls}" style="width:${pctW}%"></div></div>
-          </li>`;
-        tb2.innerHTML += `
+        c2.innerHTML += `<li class="bar-item"><div class="bar-meta"><span>${m.label}</span><span>${fmtSafe(m.count)} / ${m.target} (${ach})</span></div><div class="bar-track" aria-hidden="true"><div class="bar-fill ${fillCls}" style="width:${pctW}%"></div></div></li>`;
+        tb2.innerHTML += `<tr><th scope="row">${m.label}</th><td class="num">${fmtSafe(m.count)}</td><td class="num">${m.target}</td><td class="num">${ach}</td></tr>`;
+      });
+
+      // Table 3: Intersectional Geography x Participant Type
+      const tb3 = document.getElementById("tbl3-body");
+      tb3.innerHTML = "";
+      ["dhaka_urban", "khulna_rural", "sylhet_haor", "kurigram_char"].forEach(gk => {
+        const sub = uniq.filter(r => r.geo === gk);
+        if (sub.length === 0) return;
+        const dPwd = sub.filter(r => r.ptype === "direct_pwd").length;
+        const cg   = sub.filter(r => r.ptype === "caregiver").length;
+        const com  = sub.filter(r => r.ptype === "community").length;
+        tb3.innerHTML += `
           <tr>
-            <th scope="row">${m.label}</th>
-            <td class="num">${fmtSafe(m.count)}</td>
-            <td class="num">${m.target}</td>
-            <td class="num">${ach}</td>
+            <th scope="row">${t.geos[gk]}</th>
+            <td class="num">${fmtSafe(dPwd)}</td>
+            <td class="num">${fmtSafe(cg)}</td>
+            <td class="num">${fmtSafe(com)}</td>
+            <td class="num"><strong>${fmtSafe(sub.length)}</strong></td>
           </tr>`;
       });
     }
 
-    function wireToggle(btnId, wrapId) {
+    function renderQualitative() {
+      const fDom = document.getElementById("filter-domain-qual").value;
+      const fQtr = document.getElementById("filter-quarter-qual").value;
+      const grid = document.getElementById("qual-stories");
+      const list = QUAL_STORIES.filter(s =>
+        (fDom === "all" || s.domain === fDom) &&
+        (fQtr === "all" || s.quarter === fQtr)
+      );
+      grid.innerHTML = list.map(s => `
+        <article class="story-card">
+          <span class="badge badge-navy">${s.id} | ${s.quarter}</span>
+          <h3 style="margin-top:8px;">${currentLang === "en" ? s.title_en : s.title_bn}</h3>
+          <p style="margin:6px 0; font-size:0.92rem;">${currentLang === "en" ? s.outcome_en : s.outcome_bn}</p>
+          <blockquote class="story-quote">${currentLang === "en" ? s.quote_en : s.quote_bn}</blockquote>
+          <p class="story-meta"><strong>Contribution:</strong> ${s.contrib}</p>
+          <p class="story-meta"><strong>Verification:</strong> ${s.verify}</p>
+        </article>
+      `).join("");
+
+      const lb = document.getElementById("learning-body");
+      lb.innerHTML = LEARNING_LOG.map(l => `
+        <tr>
+          <th scope="row">${l.q}</th>
+          <td>${l.barrier}</td>
+          <td>${l.adapt}</td>
+          <td>${l.format}</td>
+          <td><span class="badge badge-ok">${l.status}</span></td>
+        </tr>`).join("");
+    }
+
+    function initIRS() {
+      const sel = document.getElementById("irs-select");
+      IRS_DATA.forEach((item, idx) => {
+        const opt = document.createElement("option");
+        opt.value = idx;
+        opt.textContent = `${item.code}: ${item.title}`;
+        sel.appendChild(opt);
+      });
+      function drawIRS() {
+        const item = IRS_DATA[Number(sel.value)];
+        document.getElementById("irs-caption").textContent = `12-Field IRS Specification: ${item.code}`;
+        document.getElementById("irs-body").innerHTML = item.fields.map(([k, v]) =>
+          `<tr><th scope="row">${k}</th><td>${v}</td></tr>`
+        ).join("");
+      }
+      sel.addEventListener("change", drawIRS);
+      drawIRS();
+    }
+
+    // Export Accessible UTF-8 BOM CSV of currently filtered safe counts
+    document.getElementById("btn-export-csv").addEventListener("click", () => {
+      const t = I18N[currentLang];
+      const uniq = uniqueById(getFilteredRecords());
+      const rows = [["Geography_Setting", "Direct_PWD", "Caregiver_Mother", "Community_DutyBearer", "Unique_Total_Safe"]];
+      ["dhaka_urban", "khulna_rural", "sylhet_haor", "kurigram_char"].forEach(gk => {
+        const sub = uniq.filter(r => r.geo === gk);
+        if (sub.length === 0) return;
+        rows.push([
+          `"${t.geos[gk]}"`,
+          `"${fmtSafe(sub.filter(r => r.ptype === "direct_pwd").length)}"`,
+          `"${fmtSafe(sub.filter(r => r.ptype === "caregiver").length)}"`,
+          `"${fmtSafe(sub.filter(r => r.ptype === "community").length)}"`,
+          `"${fmtSafe(sub.length)}"`
+        ]);
+      });
+      const csv = "\uFEFF" + rows.map(r => r.join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Inclusive_MEAL_Accessible_Safe_Export.csv";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+
+    // WAI-ARIA Tabs (Click + Left/Right/Home/End Keyboard Navigation)
+    const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+    const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+    function activateTab(tab) {
+      tabs.forEach(tb => {
+        const sel = tb === tab;
+        tb.setAttribute("aria-selected", String(sel));
+        tb.setAttribute("tabindex", sel ? "0" : "-1");
+      });
+      panels.forEach(p => { p.hidden = p.id !== tab.getAttribute("aria-controls"); });
+      tab.focus();
+    }
+    tabs.forEach((tab, i) => {
+      tab.addEventListener("click", () => activateTab(tab));
+      tab.addEventListener("keydown", e => {
+        if (e.key === "ArrowRight") { e.preventDefault(); activateTab(tabs[(i + 1) % tabs.length]); }
+        else if (e.key === "ArrowLeft") { e.preventDefault(); activateTab(tabs[(i - 1 + tabs.length) % tabs.length]); }
+        else if (e.key === "Home") { e.preventDefault(); activateTab(tabs[0]); }
+        else if (e.key === "End") { e.preventDefault(); activateTab(tabs[tabs.length - 1]); }
+      });
+    });
+
+    function wireToggle(btnId, wrapId, initialOpen) {
       const btn = document.getElementById(btnId);
       const wrap = document.getElementById(wrapId);
+      btn.setAttribute("aria-expanded", String(initialOpen));
       btn.addEventListener("click", () => {
         const expanded = btn.getAttribute("aria-expanded") === "true";
         btn.setAttribute("aria-expanded", String(!expanded));
         wrap.classList.toggle("hidden", expanded);
-        btn.textContent = !expanded ? I18N[currentLang].hideTbl : I18N[currentLang].showTbl;
+        btn.textContent = !expanded ? "Hide Data Table" : "Show Data Table";
       });
     }
+    wireToggle("toggle-tbl1", "tbl1-wrap", false);
+    wireToggle("toggle-tbl2", "tbl2-wrap", false);
+    wireToggle("toggle-tbl3", "tbl3-wrap", true);
 
-    wireToggle("toggle-tbl1", "tbl1-wrap");
-    wireToggle("toggle-tbl2", "tbl2-wrap");
-
-    ["filter-project", "filter-gender", "filter-disability"].forEach(id => {
-      document.getElementById(id).addEventListener("change", render);
+    // Event Wiring
+    ["filter-project", "filter-geo", "filter-gender", "filter-disability", "filter-ptype"].forEach(id => {
+      document.getElementById(id).addEventListener("change", renderProgramme);
     });
-
+    ["filter-domain-qual", "filter-quarter-qual"].forEach(id => {
+      document.getElementById(id).addEventListener("change", renderQualitative);
+    });
     document.getElementById("btn-reset").addEventListener("click", () => {
       document.getElementById("filter-project").value = "all";
+      if (currentRole !== "field_khulna") document.getElementById("filter-geo").value = "all";
       document.getElementById("filter-gender").value = "all";
       document.getElementById("filter-disability").value = "all";
-      render();
+      document.getElementById("filter-ptype").value = "all";
+      renderProgramme();
     });
-
+    document.getElementById("role-switcher").addEventListener("change", e => {
+      currentRole = e.target.value;
+      applyRLSState();
+      renderProgramme();
+    });
     document.getElementById("btn-en").addEventListener("click", () => {
       currentLang = "en";
       document.getElementById("btn-en").setAttribute("aria-pressed", "true");
       document.getElementById("btn-bn").setAttribute("aria-pressed", "false");
-      render();
+      renderProgramme(); renderQualitative();
     });
-
     document.getElementById("btn-bn").addEventListener("click", () => {
       currentLang = "bn";
       document.getElementById("btn-bn").setAttribute("aria-pressed", "true");
       document.getElementById("btn-en").setAttribute("aria-pressed", "false");
-      render();
+      renderProgramme(); renderQualitative();
     });
 
-    render();
+    // Font Scaling & Ultra High Contrast
+    [["font-100", 1], ["font-125", 1.2], ["font-150", 1.38]].forEach(([id, scale]) => {
+      document.getElementById(id).addEventListener("click", () => {
+        document.documentElement.style.setProperty("--font-scale", scale);
+        ["font-100", "font-125", "font-150"].forEach(b => document.getElementById(b).setAttribute("aria-pressed", String(b === id)));
+      });
+    });
+    document.getElementById("btn-hc").addEventListener("click", e => {
+      const on = !document.body.classList.contains("ultra-hc");
+      document.body.classList.toggle("ultra-hc", on);
+      e.currentTarget.setAttribute("aria-pressed", String(on));
+    });
+
+    applyRLSState();
+    initIRS();
+    renderProgramme();
+    renderQualitative();
   </script>
 </body>
 </html>

@@ -11,7 +11,7 @@
 
 This repository provides verifiable, open-source engineering artifacts demonstrating how gender-responsive and disability-inclusive MEAL systems are engineered for WCAG 2.1 Level AA accessibility from inception:
 
-1. **Interactive Web Dashboard Prototype (`index.html`):** Semantic HTML5 + ARIA implementation mirroring the Power BI Star-Schema, bilingual English/Bangla typography, keyboard navigation, live screen-reader announcements, and `n < 5` small-cell suppression.
+1. **Interactive 5-View Web Prototype (`index.html`):** Semantic HTML5 + WAI-ARIA Tabs implementation covering Programme Master (Model A), Qualitative Outcome Harvesting & Participatory Learning, Isolated Executive Org Dev & CFRM Firewall (Model B with live Power BI "View As Role" RLS simulator), DQA & 7-Day Stability Monitor, and Interactive 12-Field IRS Explorer — featuring bilingual English/Bangla switching, dynamic text scaling (`100%` / `125%` / `150%`), Ultra High Contrast mode, live screen-reader summaries, accessible CSV export, and `n < 5` small-cell suppression.
 2. **Power BI Custom Accessible Theme (`powerbi/DCF_Accessible_Theme_WCAG_AA.json`):** Importable Power BI Desktop theme enforcing `Nirmala UI` Bangla-safe typography and high-contrast visual styling.
 3. **Production DAX Measures (`powerbi/DAX_Accessible_MEAL_Measures.dax`):** Concise Dynamic DAX Alt-Text, deduplicated Unique ID counts, WG-SS (18+) and CFM (2 to 17) bridge-safe logic, `n < 5` suppression, and Dynamic RLS.
 4. **Bilingual TalkBack-Safe KoboToolbox XLSForm (`kobo/Inclusive_MEAL_WGSS_CFM_Bilingual_XLSForm.xlsx`):** Linear, non-matrix XLSForm with automated age routing across `0 to 1` (not classified), `2 to 4` (CFM), `5 to 17` (CFM), and `18+` (WG-SS).
