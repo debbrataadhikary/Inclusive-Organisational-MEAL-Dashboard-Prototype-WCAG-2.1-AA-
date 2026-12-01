@@ -1,0 +1,108 @@
+{
+  "name": "Inclusive_MEAL_WCAG_2_1_AA_Bangla_EN_Theme",
+  "dataColors": [
+    "#003A70",
+    "#0F5132",
+    "#8A2C0F",
+    "#5B2168",
+    "#1E40AF",
+    "#374151",
+    "#0E7490",
+    "#991B1B"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#1F2937",
+  "tableAccent": "#003A70",
+  "good": "#0F5132",
+  "neutral": "#374151",
+  "bad": "#991B1B",
+  "maximum": "#003A70",
+  "center": "#0E7490",
+  "minimum": "#CBD5E1",
+  "textClasses": {
+    "callout": {
+      "fontSize": 26,
+      "fontFace": "Nirmala UI",
+      "color": "#003A70"
+    },
+    "title": {
+      "fontSize": 13,
+      "fontFace": "Nirmala UI",
+      "color": "#003A70"
+    },
+    "header": {
+      "fontSize": 11,
+      "fontFace": "Nirmala UI",
+      "color": "#1F2937"
+    },
+    "label": {
+      "fontSize": 10.5,
+      "fontFace": "Nirmala UI",
+      "color": "#1F2937"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "color": { "solid": { "color": "#FFFFFF" } },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": { "solid": { "color": "#94A3B8" } },
+            "radius": 6
+          }
+        ],
+        "visualHeader": [
+          {
+            "background": { "solid": { "color": "#FFFFFF" } },
+            "foreground": { "solid": { "color": "#003A70" } },
+            "border": { "solid": { "color": "#003A70" } }
+          }
+        ],
+        "title": [
+          {
+            "show": true,
+            "fontColor": { "solid": { "color": "#003A70" } },
+            "fontFamily": "Nirmala UI",
+            "fontSize": 12
+          }
+        ]
+      }
+    },
+    "tableEx": {
+      "*": {
+        "columnHeaders": [
+          {
+            "fontColor": { "solid": { "color": "#FFFFFF" } },
+            "backColor": { "solid": { "color": "#003A70" } },
+            "fontFamily": "Nirmala UI",
+            "fontSize": 10.5
+          }
+        ],
+        "values": [
+          {
+            "fontColorPrimary": { "solid": { "color": "#1F2937" } },
+            "backColorPrimary": { "solid": { "color": "#FFFFFF" } },
+            "fontColorSecondary": { "solid": { "color": "#1F2937" } },
+            "backColorSecondary": { "solid": { "color": "#F8FAFC" } },
+            "fontFamily": "Nirmala UI",
+            "fontSize": 10.5
+          }
+        ],
+        "grid": [
+          {
+            "gridHorizontal": true,
+            "gridHorizontalColor": { "solid": { "color": "#CBD5E1" } },
+            "gridVertical": false,
+            "outlineColor": { "solid": { "color": "#003A70" } }
+          }
+        ]
+      }
+    }
+  }
+}

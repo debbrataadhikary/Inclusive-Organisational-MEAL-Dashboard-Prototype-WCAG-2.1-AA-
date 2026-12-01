@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WCAG 2.1 AA Accessible Inclusive MEAL Dashboard Prototype | Debbrata Kumar Adhikary</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #003A70;      /* 11.42:1 on #FFFFFF (WCAG AAA) */
+      --teal: #0F5132;      /* 9.36:1 on #FFFFFF (WCAG AAA) */
+      --rust: #8A2C0F;      /* 8.58:1 on #FFFFFF (WCAG AAA) */
+      --plum: #5B2168;      /* 11.28:1 on #FFFFFF (WCAG AAA) */
+      --charcoal: #1F2937;  /* 14.68:1 on #FFFFFF (WCAG AAA) */
+      --muted: #374151;     /* 10.31:1 on #FFFFFF (WCAG AAA) */
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --border: #94A3B8;
+      --focus: #B45309;     /* High-contrast focus ring */
+      --warn-bg: #FFFBEB;
+      --warn-border: #92400E;
+      --firewall-bg: #FEF2F2;
+      --firewall-border: #991B1B;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Nirmala UI", "Noto Sans Bengali", "Segoe UI", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+      color: var(--charcoal);
+      background: var(--bg);
+    }
+
+    /* Skip Link - WCAG 2.4.1 Bypass Blocks */
+    .skip-link {
+      position: absolute;
+      top: -60px;
+      left: 12px;
+      z-index: 1000;
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 10px 16px;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 4px;
+    }
+    .skip-link:focus {
+      top: 12px;
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Visible High-Contrast Focus Indicator - WCAG 2.4.7 */
+    a:focus-visible, button:focus-visible, select:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    .demo-banner {
+      background: var(--warn-bg);
+      border-bottom: 2px solid var(--warn-border);
+      color: var(--charcoal);
+      font-size: 0.92rem;
+      padding: 8px 0;
+    }
+
+    header.site-header {
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 20px 0 18px;
+      border-bottom: 4px solid var(--teal);
+    }
+
+    .header-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .site-title {
+      margin: 0;
+      font-size: 1.45rem;
+      line-height: 1.3;
+    }
+
+    .site-subtitle {
+      margin: 4px 0 0;
+      font-size: 0.95rem;
+      color: #E2E8F0;
+    }
+
+    .lang-controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px; /* WCAG 2.5.5 touch target friendly */
+      padding: 8px 14px;
+      border-radius: 6px;
+      border: 2px solid transparent;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn-lang {
+      background: #FFFFFF;
+      color: var(--navy);
+      border-color: #FFFFFF;
+    }
+    .btn-lang[aria-pressed="true"] {
+      background: var(--teal);
+      color: #FFFFFF;
+      border-color: #FFFFFF;
+    }
+
+    .btn-secondary {
+      background: #FFFFFF;
+      color: var(--navy);
+      border: 2px solid var(--navy);
+    }
+    .btn-secondary:hover {
+      background: #E6F0FA;
+    }
+
+    main {
+      padding: 22px 0 36px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.2rem;
+      color: var(--navy);
+      border-bottom: 2px solid var(--navy);
+      padding-bottom: 6px;
+    }
+
+    h3 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+      color: var(--teal);
+    }
+
+    /* Filter Slicers */
+    .filters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      align-items: end;
+    }
+
+    .field label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 4px;
+      color: var(--charcoal);
+    }
+
+    .field select {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--charcoal);
+      background: #FFFFFF;
+      border: 2px solid var(--navy);
+      border-radius: 6px;
+    }
+
+    /* Dynamic ARIA Live Banner (Mirrors Power BI Dynamic DAX Alt-Text) */
+    .sr-summary-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      background: #F0F5FA;
+      border-left: 5px solid var(--navy);
+      border-radius: 4px;
+      font-size: 0.95rem;
+    }
+
+    /* KPI Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 2px solid var(--navy);
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .kpi-card.firewall {
+      background: var(--firewall-bg);
+      border-color: var(--firewall-border);
+    }
+
+    .kpi-label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 0 0 6px;
+    }
+
+    .kpi-value {
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 0 0 6px;
+      line-height: 1.15;
+    }
+
+    .kpi-card.firewall .kpi-value {
+      color: var(--firewall-border);
+    }
+
+    .kpi-note {
+      font-size: 0.85rem;
+      color: var(--charcoal);
+      margin: 0;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-top: 6px;
+    }
+    .badge-ok { background: #E6F4EA; color: var(--teal); border: 1px solid var(--teal); }
+    .badge-lock { background: #FFFFFF; color: var(--firewall-border); border: 1px solid var(--firewall-border); }
+
+    /* Charts */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 20px;
+    }
+
+    .chart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .bar-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .bar-item {
+      margin-bottom: 12px;
+    }
+
+    .bar-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      gap: 8px;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 22px;
+      background: #E2E8F0;
+      border: 1px solid #64748B;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--navy);
+    }
+    .bar-fill.teal {
+      background: var(--teal);
+      background-image: repeating-linear-gradient(45deg, transparent, transparent 6px, rgba(255,255,255,0.22) 6px, rgba(255,255,255,0.22) 10px);
+    }
+    .bar-fill.rust {
+      background: var(--rust);
+      background-image: repeating-linear-gradient(-45deg, transparent, transparent 6px, rgba(255,255,255,0.22) 6px, rgba(255,255,255,0.22) 10px);
+    }
+    .bar-fill.suppressed {
+      background: #475569;
+      background-image: repeating-linear-gradient(90deg, transparent, transparent 4px, rgba(255,255,255,0.35) 4px, rgba(255,255,255,0.35) 8px);
+    }
+
+    /* Accessible Data Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    caption {
+      text-align: left;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    th, td {
+      padding: 8px 10px;
+      border: 1px solid #94A3B8;
+      text-align: left;
+    }
+
+    thead th {
+      background: var(--navy);
+      color: #FFFFFF;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #F8FAFC;
+    }
+
+    .num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hidden { display: none; }
+
+    details {
+      background: #F8FAFC;
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      padding: 12px 14px;
+    }
+
+    summary {
+      font-weight: 700;
+      color: var(--navy);
+      cursor: pointer;
+    }
+
+    footer {
+      background: #FFFFFF;
+      border-top: 2px solid var(--navy);
+      padding: 18px 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link" id="skip-link">Skip to main content</a>
+
+  <div class="demo-banner" role="note" aria-label="Synthetic Data Notice">
+    <div class="container" id="demo-notice">
+      <strong>Demonstration Notice:</strong> All metrics shown below are 100% synthetic NGO MEAL data built to demonstrate WCAG 2.1 Level AA accessibility, bilingual Bangla/English typography, WG-SS (18+) &amp; CFM (2 to 17) disaggregation, Unique ID deduplication, and small-cell suppression (n &lt; 5). Zero real beneficiary data is used.
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-row">
+      <div>
+        <h1 class="site-title" id="app-title">Inclusive Organisational MEAL Dashboard Prototype (WCAG 2.1 AA)</h1>
+        <p class="site-subtitle" id="app-subtitle">Architecture Sample: Debbrata Kumar Adhikary | Model A (Programme) + Model B (CFRM Firewall)</p>
+      </div>
+      <div class="lang-controls" role="group" aria-label="Language Switcher">
+        <button type="button" class="btn btn-lang" id="btn-en" aria-pressed="true">English (EN)</button>
+        <button type="button" class="btn btn-lang" id="btn-bn" aria-pressed="false">বাংলা (BN)</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container" tabindex="-1">
+    <!-- SECTION 1: FILTERS & DYNAMIC ARIA ALT-TEXT -->
+    <section class="card" aria-labelledby="filters-heading">
+      <h2 id="filters-heading">Interactive Slicers &amp; Screen-Reader Live Summary</h2>
+      <div class="filters-grid">
+        <div class="field">
+          <label for="filter-project" id="lbl-project">Project Module</label>
+          <select id="filter-project">
+            <option value="all">All Active Modules (Central Master)</option>
+            <option value="swocchar">SWOCCHAR Women's Leadership Module</option>
+            <option value="education">Inclusive Education &amp; Skills Module</option>
+            <option value="rights">Community Rights &amp; Legal Aid Module</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filter-gender" id="lbl-gender">Gender Disaggregation</label>
+          <select id="filter-gender">
+            <option value="all">All Genders</option>
+            <option value="female">Women &amp; Girls (Female)</option>
+            <option value="male">Men &amp; Boys (Male)</option>
+            <option value="diverse">Hijra / Gender-Diverse</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filter-disability" id="lbl-disability">Disability Status (WG-SS 18+ / CFM 2 to 17)</label>
+          <select id="filter-disability">
+            <option value="all">All Participants</option>
+            <option value="pwd">Persons with Disabilities (WG-SS / CFM)</option>
+            <option value="nonpwd">Non-Disabled Participants</option>
+            <option value="infant">Infants Ages 0 to 1 (Not Classified)</option>
+          </select>
+        </div>
+        <div>
+          <button type="button" class="btn btn-secondary" id="btn-reset">Reset All Filters</button>
+        </div>
+      </div>
+
+      <!-- Mirrors Power BI Dynamic DAX Alt-Text via polite aria-live -->
+      <div class="sr-summary-box" role="status" aria-live="polite" aria-atomic="true" id="dynamic-alt-text">
+        Loading accessible KPI summary...
+      </div>
+    </section>
+
+    <!-- SECTION 2: KPI CARDS -->
+    <section aria-labelledby="kpi-heading">
+      <h2 id="kpi-heading">Core Organisational Indicators (Parent-Child Roll-Up)</h2>
+      <div class="kpi-grid">
+        <article class="kpi-card" aria-labelledby="kpi1-lbl">
+          <h3 class="kpi-label" id="kpi1-lbl">Unique Participants (Deduplicated)</h3>
+          <p class="kpi-value" id="kpi1-val">0</p>
+          <p class="kpi-note" id="kpi1-note">DistinctCount of HMAC Participant Key across modules</p>
+          <span class="badge badge-ok" id="kpi1-badge">Zero Double Counting</span>
+        </article>
+
+        <article class="kpi-card" aria-labelledby="kpi2-lbl">
+          <h3 class="kpi-label" id="kpi2-lbl">Women &amp; Girls with Disabilities</h3>
+          <p class="kpi-value" id="kpi2-val">0%</p>
+          <p class="kpi-note" id="kpi2-note">Share of active cohort (WG-SS 18+ &amp; CFM 2 to 17)</p>
+          <span class="badge badge-ok" id="kpi2-badge">Target: 60%+</span>
+        </article>
+
+        <article class="kpi-card" aria-labelledby="kpi3-lbl">
+          <h3 class="kpi-label" id="kpi3-lbl">Active Leadership Roles Held</h3>
+          <p class="kpi-value" id="kpi3-val">0%</p>
+          <p class="kpi-note" id="kpi3-note">Substantive decision-making &amp; budget voice</p>
+          <span class="badge badge-ok" id="kpi3-badge">Common Core Index</span>
+        </article>
+
+        <article class="kpi-card firewall" aria-labelledby="kpi4-lbl">
+          <h3 class="kpi-label" id="kpi4-lbl">CFRM Resolved Within SLA (Model B)</h3>
+          <p class="kpi-value" id="kpi4-val">92%</p>
+          <p class="kpi-note" id="kpi4-note">Pre-aggregated monthly feed; zero case-level PII</p>
+          <span class="badge badge-lock" id="kpi4-badge">Isolated Model B | n &lt; 5 Guard</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 3: ACCESSIBLE CHARTS + SHOW DATA TABLE TOGGLES -->
+    <div class="charts-grid">
+      <section class="card" aria-labelledby="chart1-heading">
+        <div class="chart-header">
+          <h2 id="chart1-heading" style="border:none; padding:0; margin:0;">WG-SS (18+) &amp; CFM (2 to 17) Functional Domains</h2>
+          <button type="button" class="btn btn-secondary" id="toggle-tbl1" aria-expanded="false" aria-controls="tbl1-wrap">
+            Show Accessible Data Table
+          </button>
+        </div>
+        <p id="chart1-desc" style="margin-top:0; font-size:0.9rem; color:var(--muted);">
+          Multi-domain bridge prevents double counting in totals. Cells below 5 are automatically suppressed (&lt;5).
+        </p>
+        <ul class="bar-list" id="chart1-bars" role="img" aria-label="Bar chart of participant counts across disability functioning domains"></ul>
+        <div id="tbl1-wrap" class="table-wrap hidden">
+          <table>
+            <caption id="tbl1-cap">Accessible Data Table: Participants by Functioning Domain (Small-Cell n &lt; 5 Suppression Active)</caption>
+            <thead>
+              <tr>
+                <th scope="col" id="t1-h1">Functioning Domain / Age Standard</th>
+                <th scope="col" class="num" id="t1-h2">Reported Count</th>
+                <th scope="col" id="t1-h3">Privacy Rule Status</th>
+              </tr>
+            </thead>
+            <tbody id="tbl1-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="chart2-heading">
+        <div class="chart-header">
+          <h2 id="chart2-heading" style="border:none; padding:0; margin:0;">Project Module Roll-Up vs. Central Master</h2>
+          <button type="button" class="btn btn-secondary" id="toggle-tbl2" aria-expanded="false" aria-controls="tbl2-wrap">
+            Show Accessible Data Table
+          </button>
+        </div>
+        <p id="chart2-desc" style="margin-top:0; font-size:0.9rem; color:var(--muted);">
+          Demonstrates multi-project deduplication: beneficiaries enrolled in two modules are counted once in the Central Master.
+        </p>
+        <ul class="bar-list" id="chart2-bars" role="img" aria-label="Bar chart comparing individual project module totals with deduplicated organisational total"></ul>
+        <div id="tbl2-wrap" class="table-wrap hidden">
+          <table>
+            <caption id="tbl2-cap">Accessible Data Table: Project Module Counts vs. Deduplicated Organisational Total</caption>
+            <thead>
+              <tr>
+                <th scope="col" id="t2-h1">Module / Roll-Up Level</th>
+                <th scope="col" class="num" id="t2-h2">Participants</th>
+                <th scope="col" class="num" id="t2-h3">Target</th>
+                <th scope="col" class="num" id="t2-h4">Achievement (%)</th>
+              </tr>
+            </thead>
+            <tbody id="tbl2-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- SECTION 4: KEYBOARD & ACCESSIBILITY TECHNICAL ARTIFACTS -->
+    <section class="card" aria-labelledby="a11y-heading">
+      <h2 id="a11y-heading">Keyboard Navigation &amp; Companion Engineering Artifacts</h2>
+      <details>
+        <summary id="kb-summary">Keyboard Shortcuts &amp; Screen-Reader Verification Guide (Power BI &amp; Web)</summary>
+        <ul>
+          <li><strong>Tab / Shift + Tab:</strong> Move sequentially across Skip Link, Language Toggle, Slicers, KPI Cards, Chart Data Table Toggles, and Table Cells.</li>
+          <li><strong>Enter / Space:</strong> Activate language switch, Reset button, or "Show Accessible Data Table" toggles (mirroring Power BI's <code>Alt + Shift + F11</code> Show Data Table command).</li>
+          <li><strong>Arrow Keys (inside Slicers):</strong> Change Project Module, Gender, or Disability filters; the ARIA Live Region announces updated figures automatically.</li>
+          <li><strong>Small-Cell Privacy Test:</strong> Select <em>Hijra / Gender-Diverse</em> or <em>Infants Ages 0 to 1</em> in the slicers above to observe live <code>&lt;5 (Suppressed)</code> protection across KPIs and charts.</li>
+        </ul>
+      </details>
+      <p style="margin-bottom:0; margin-top:12px; font-size:0.92rem;">
+        <strong>Included Repository Artifacts:</strong>
+        <code>powerbi/DCF_Accessible_Theme_WCAG_AA.json</code> (importable Power BI theme) |
+        <code>powerbi/DAX_Accessible_MEAL_Measures.dax</code> (DistinctCount, WG-SS Bridge, n&lt;5, Dynamic Alt-Text, RLS) |
+        <code>kobo/Inclusive_MEAL_WGSS_CFM_Bilingual_XLSForm.xlsx</code> (TalkBack-safe bilingual XLSForm) |
+        <code>ACCESSIBILITY_STATEMENT.md</code> (WCAG 2.1 AA Conformance &amp; Contrast Audit).
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <strong>Debbrata Kumar Adhikary</strong> | Organisational MEAL &amp; Microsoft Power BI Data Architect |
+      Built with semantic HTML5, verified WCAG AAA/AA contrast (&gt;= 7.6:1), <code>Noto Sans Bengali</code> / <code>Nirmala UI</code> typography, and zero third-party tracking.
+    </div>
+  </footer>
+
+  <script>
+    // Synthetic illustrative records (each has unique HMAC_Key so multi-module overlap deduplicates accurately!)
+    const RECORDS = [
+      // SWOCCHAR + overlaps (Women & Girls with Disabilities focus)
+      ...Array.from({length: 145}, (_, i) => ({id: `P${1000+i}`, mod: "swocchar", gender: "female", status: "pwd", domain: "seeing", leader: i < 98})),
+      ...Array.from({length: 120}, (_, i) => ({id: `P${1200+i}`, mod: "swocchar", gender: "female", status: "pwd", domain: "mobility", leader: i < 82})),
+      ...Array.from({length: 76},  (_, i) => ({id: `P${1400+i}`, mod: "swocchar", gender: "female", status: "pwd", domain: "hearing", leader: i < 48})),
+      ...Array.from({length: 54},  (_, i) => ({id: `P${1500+i}`, mod: "swocchar", gender: "female", status: "pwd", domain: "cfm_5_17", leader: i < 31})),
+      ...Array.from({length: 38},  (_, i) => ({id: `P${1600+i}`, mod: "swocchar", gender: "female", status: "nonpwd", domain: "none", leader: i < 24})),
+      ...Array.from({length: 22},  (_, i) => ({id: `P${1700+i}`, mod: "swocchar", gender: "male", status: "pwd", domain: "mobility", leader: i < 12})),
+      ...Array.from({length: 4},   (_, i) => ({id: `P${1750+i}`, mod: "swocchar", gender: "diverse", status: "pwd", domain: "communicating", leader: i < 3})), // n=4 triggers suppression!
+      // Education Module (includes 40 participants ALSO in SWOCCHAR to prove deduplication!)
+      ...Array.from({length: 40},  (_, i) => ({id: `P${1000+i}`, mod: "education", gender: "female", status: "pwd", domain: "seeing", leader: true})),
+      ...Array.from({length: 92},  (_, i) => ({id: `P${2000+i}`, mod: "education", gender: "female", status: "pwd", domain: "cfm_5_17", leader: i < 55})),
+      ...Array.from({length: 68},  (_, i) => ({id: `P${2200+i}`, mod: "education", gender: "male", status: "pwd", domain: "cfm_5_17", leader: i < 38})),
+      ...Array.from({length: 26},  (_, i) => ({id: `P${2300+i}`, mod: "education", gender: "female", status: "pwd", domain: "cfm_2_4", leader: false})),
+      ...Array.from({length: 19},  (_, i) => ({id: `P${2400+i}`, mod: "education", gender: "female", status: "nonpwd", domain: "none", leader: i < 11})),
+      ...Array.from({length: 3},   (_, i) => ({id: `P${2450+i}`, mod: "education", gender: "female", status: "infant", domain: "infant_0_1", leader: false})), // n=3 triggers suppression!
+      // Community Rights & Legal Aid Module (includes 25 participants ALSO in SWOCCHAR!)
+      ...Array.from({length: 25},  (_, i) => ({id: `P${1200+i}`, mod: "rights", gender: "female", status: "pwd", domain: "mobility", leader: true})),
+      ...Array.from({length: 88},  (_, i) => ({id: `P${3000+i}`, mod: "rights", gender: "female", status: "pwd", domain: "mobility", leader: i < 61})),
+      ...Array.from({length: 46},  (_, i) => ({id: `P${3100+i}`, mod: "rights", gender: "male", status: "pwd", domain: "hearing", leader: i < 24})),
+      ...Array.from({length: 34},  (_, i) => ({id: `P${3200+i}`, mod: "rights", gender: "female", status: "nonpwd", domain: "none", leader: i < 22})),
+      ...Array.from({length: 3},   (_, i) => ({id: `P${3250+i}`, mod: "rights", gender: "diverse", status: "nonpwd", domain: "none", leader: i < 2}))
+    ];
+
+    const I18N = {
+      en: {
+        lang: "en",
+        skip: "Skip to main content",
+        title: "Inclusive Organisational MEAL Dashboard Prototype (WCAG 2.1 AA)",
+        subtitle: "Architecture Sample: Debbrata Kumar Adhikary | Model A (Programme) + Model B (CFRM Firewall)",
+        filtersHeading: "Interactive Slicers & Screen-Reader Live Summary",
+        lblProject: "Project Module",
+        lblGender: "Gender Disaggregation",
+        lblDisability: "Disability Status (WG-SS 18+ / CFM 2 to 17)",
+        reset: "Reset All Filters",
+        kpiHeading: "Core Organisational Indicators (Parent-Child Roll-Up)",
+        kpi1: "Unique Participants (Deduplicated)",
+        kpi2: "Women & Girls with Disabilities",
+        kpi3: "Active Leadership Roles Held",
+        kpi4: "CFRM Resolved Within SLA (Model B)",
+        chart1: "WG-SS (18+) & CFM (2 to 17) Functional Domains",
+        chart2: "Project Module Roll-Up vs. Central Master",
+        showTbl: "Show Accessible Data Table",
+        hideTbl: "Hide Accessible Data Table",
+        suppressed: "<5 (Suppressed)",
+        privacySafe: "Safe (n >= 5)",
+        privacyMasked: "Suppressed (n < 5)",
+        domains: {
+          seeing: "WG-SS (18+): Seeing Difficulty",
+          mobility: "WG-SS (18+): Walking / Mobility",
+          hearing: "WG-SS (18+): Hearing Difficulty",
+          communicating: "WG-SS (18+): Communicating",
+          cfm_5_17: "CFM (Ages 5 to 17): Child Functioning",
+          cfm_2_4: "CFM (Ages 2 to 4): Early Childhood",
+          infant_0_1: "Ages 0 to 1: Not Classified (Under Age 2)"
+        },
+        modules: {
+          swocchar: "SWOCCHAR Module",
+          education: "Inclusive Education Module",
+          rights: "Community Rights Module",
+          master: "Central Master (Deduplicated Unique)"
+        },
+        summaryPrefix: "Live Screen-Reader Summary (Dynamic Alt-Text): "
+      },
+      bn: {
+        lang: "bn",
+        skip: "মূল বিষয়বস্তুতে যান",
+        title: "অন্তর্ভুক্তিমূলক প্রাতিষ্ঠানিক MEAL ড্যাশবোর্ড প্রোটোটাইপ (WCAG 2.1 AA)",
+        subtitle: "আর্কিটেকচার নমুনা: দেবব্রত কুমার অধিকারী | মডেল এ (প্রোগ্রাম) + মডেল বি (CFRM ফায়ারওয়াল)",
+        filtersHeading: "ইন্টারেক্টিভ ফিল্টার ও স্ক্রিন-রিডার লাইভ সারাংশ",
+        lblProject: "প্রকল্প মডিউল",
+        lblGender: "জেন্ডার বিভাজন",
+        lblDisability: "প্রতিবন্ধিতা অবস্থা (WG-SS ১৮+ / CFM ২ থেকে ১৭)",
+        reset: "ফিল্টার রিসেট করুন",
+        kpiHeading: "মূল প্রাতিষ্ঠানিক সূচক (প্যারেন্ট-চাইল্ড রোল-আপ)",
+        kpi1: "অনন্য অংশগ্রহণকারী (ডি-ডুপ্লিকেটেড)",
+        kpi2: "প্রতিবন্ধী নারী ও কন্যাশিশু",
+        kpi3: "সক্রিয় নেতৃত্বের ভূমিকা",
+        kpi4: "নির্ধারিত সময়ে CFRM নিষ্পত্তি (মডেল বি)",
+        chart1: "WG-SS (১৮+) ও CFM (২ থেকে ১৭) ফাংশনাল ডোমেইন",
+        chart2: "প্রকল্প মডিউল বনাম কেন্দ্রীয় মাস্টার রোল-আপ",
+        showTbl: "অ্যাক্সেসিবল ডেটা টেবিল দেখুন",
+        hideTbl: "ডেটা টেবিল লুকান",
+        suppressed: "<৫ (গোপনকৃত)",
+        privacySafe: "সুরক্ষিত (n >= ৫)",
+        privacyMasked: "সাপ্রেসড (n < ৫)",
+        domains: {
+          seeing: "WG-SS (১৮+): দৃষ্টি প্রতিবন্ধিতা",
+          mobility: "WG-SS (১৮+): চলাচল / শারীরিক প্রতিবন্ধিতা",
+          hearing: "WG-SS (১৮+): শ্রবণ প্রতিবন্ধিতা",
+          communicating: "WG-SS (১৮+): যোগাযোগ প্রতিবন্ধিতা",
+          cfm_5_17: "CFM (৫ থেকে ১৭ বছর): শিশু ফাংশনিং",
+          cfm_2_4: "CFM (২ থেকে ৪ বছর): প্রারম্ভিক শৈশব",
+          infant_0_1: "০ থেকে ১ বছর: শ্রেণিবদ্ধ নয় (২ বছরের নিচে)"
+        },
+        modules: {
+          swocchar: "স্বচ্ছর (SWOCCHAR) মডিউল",
+          education: "অন্তর্ভুক্তিমূলক শিক্ষা মডিউল",
+          rights: "কমিউনিটি অধিকার মডিউল",
+          master: "কেন্দ্রীয় মাস্টার (অনন্য ডি-ডুপ্লিকেটেড)"
+        },
+        summaryPrefix: "স্ক্রিন-রিডার লাইভ সারাংশ (ডায়নামিক Alt-Text): "
+      }
+    };
+
+    let currentLang = "en";
+
+    function fmtSafe(n) {
+      if (n > 0 && n < 5) return I18N[currentLang].suppressed;
+      return n.toLocaleString("en-US");
+    }
+
+    function uniqueById(list) {
+      const map = new Map();
+      list.forEach(r => { if (!map.has(r.id)) map.set(r.id, r); });
+      return Array.from(map.values());
+    }
+
+    function render() {
+      const t = I18N[currentLang];
+      document.documentElement.lang = t.lang;
+
+      // Update static labels
+      document.getElementById("skip-link").textContent = t.skip;
+      document.getElementById("app-title").textContent = t.title;
+      document.getElementById("app-subtitle").textContent = t.subtitle;
+      document.getElementById("filters-heading").textContent = t.filtersHeading;
+      document.getElementById("lbl-project").textContent = t.lblProject;
+      document.getElementById("lbl-gender").textContent = t.lblGender;
+      document.getElementById("lbl-disability").textContent = t.lblDisability;
+      document.getElementById("btn-reset").textContent = t.reset;
+      document.getElementById("kpi-heading").textContent = t.kpiHeading;
+      document.getElementById("kpi1-lbl").textContent = t.kpi1;
+      document.getElementById("kpi2-lbl").textContent = t.kpi2;
+      document.getElementById("kpi3-lbl").textContent = t.kpi3;
+      document.getElementById("kpi4-lbl").textContent = t.kpi4;
+      document.getElementById("chart1-heading").textContent = t.chart1;
+      document.getElementById("chart2-heading").textContent = t.chart2;
+
+      const btn1 = document.getElementById("toggle-tbl1");
+      const btn2 = document.getElementById("toggle-tbl2");
+      btn1.textContent = btn1.getAttribute("aria-expanded") === "true" ? t.hideTbl : t.showTbl;
+      btn2.textContent = btn2.getAttribute("aria-expanded") === "true" ? t.hideTbl : t.showTbl;
+
+      const fProj = document.getElementById("filter-project").value;
+      const fGen  = document.getElementById("filter-gender").value;
+      const fDis  = document.getElementById("filter-disability").value;
+
+      const filtered = RECORDS.filter(r =>
+        (fProj === "all" || r.mod === fProj) &&
+        (fGen  === "all" || r.gender === fGen) &&
+        (fDis  === "all" || r.status === fDis)
+      );
+
+      const uniq = uniqueById(filtered);
+      const totalUnique = uniq.length;
+      const womenPwd = uniq.filter(r => r.gender === "female" && r.status === "pwd").length;
+      const leaders = uniq.filter(r => r.leader).length;
+
+      const isSuppressedTotal = totalUnique > 0 && totalUnique < 5;
+      const pctWomenPwd = isSuppressedTotal || totalUnique === 0 ? (isSuppressedTotal ? t.suppressed : "0%") : `${Math.round((womenPwd / totalUnique) * 100)}%`;
+      const pctLeaders  = isSuppressedTotal || totalUnique === 0 ? (isSuppressedTotal ? t.suppressed : "0%") : `${Math.round((leaders / totalUnique) * 100)}%`;
+
+      document.getElementById("kpi1-val").textContent = fmtSafe(totalUnique);
+      document.getElementById("kpi2-val").textContent = pctWomenPwd;
+      document.getElementById("kpi3-val").textContent = pctLeaders;
+
+      // Dynamic ARIA Live Summary (Mirrors Power BI Dynamic DAX Alt-Text!)
+      const projText = document.getElementById("filter-project").selectedOptions[0].text;
+      const summary = currentLang === "en"
+        ? `${t.summaryPrefix}Filtered view (${projText}) shows ${fmtSafe(totalUnique)} unique deduplicated participants, ${pctWomenPwd} women and girls with disabilities, ${pctLeaders} holding active leadership roles, and 92% CFRM cases resolved within SLA in isolated Model B.`
+        : `${t.summaryPrefix}নির্বাচিত ফিল্টারে (${projText}) মোট অনন্য অংশগ্রহণকারী ${fmtSafe(totalUnique)} জন, প্রতিবন্ধী নারী ও কন্যাশিশু ${pctWomenPwd}, সক্রিয় নেতৃত্বে ${pctLeaders}, এবং পৃথক মডেল বি-তে ৯২% CFRM অভিযোগ নির্ধারিত সময়ে নিষ্পত্তি হয়েছে।`;
+      document.getElementById("dynamic-alt-text").textContent = summary;
+
+      // Chart 1: Domains
+      const domainKeys = ["seeing", "mobility", "hearing", "communicating", "cfm_5_17", "cfm_2_4", "infant_0_1"];
+      const domainData = domainKeys.map(dk => {
+        const cnt = uniq.filter(r => r.domain === dk).length;
+        return { key: dk, label: t.domains[dk], count: cnt };
+      }).filter(d => d.count > 0);
+
+      const maxDom = Math.max(1, ...domainData.map(d => d.count));
+      const c1 = document.getElementById("chart1-bars");
+      const tb1 = document.getElementById("tbl1-body");
+      c1.innerHTML = ""; tb1.innerHTML = "";
+
+      if (domainData.length === 0) {
+        c1.innerHTML = `<li>${currentLang === "en" ? "No disability-domain records under current filter." : "বর্তমান ফিল্টারে কোনো প্রতিবন্ধিতা ডোমেইন রেকর্ড নেই।"}</li>`;
+      } else {
+        domainData.forEach((d, idx) => {
+          const sup = d.count > 0 && d.count < 5;
+          const pctW = sup ? 8 : Math.max(6, Math.round((d.count / maxDom) * 100));
+          const cls = sup ? "suppressed" : (idx % 3 === 1 ? "teal" : (idx % 3 === 2 ? "rust" : ""));
+          c1.innerHTML += `
+            <li class="bar-item">
+              <div class="bar-meta"><span>${d.label}</span><span>${fmtSafe(d.count)}</span></div>
+              <div class="bar-track" aria-hidden="true"><div class="bar-fill ${cls}" style="width:${pctW}%"></div></div>
+            </li>`;
+          tb1.innerHTML += `
+            <tr>
+              <th scope="row">${d.label}</th>
+              <td class="num">${fmtSafe(d.count)}</td>
+              <td>${sup ? t.privacyMasked : t.privacySafe}</td>
+            </tr>`;
+        });
+      }
+      c1.setAttribute("aria-label", summary);
+
+      // Chart 2: Module Roll-Up vs Deduplicated Central Master
+      const modTargets = { swocchar: 480, education: 260, rights: 220, master: 850 };
+      const modRows = ["swocchar", "education", "rights"].map(m => {
+        const sub = uniqueById(filtered.filter(r => r.mod === m)).length;
+        return { key: m, label: t.modules[m], count: sub, target: modTargets[m], isMaster: false };
+      });
+      modRows.push({ key: "master", label: t.modules.master, count: totalUnique, target: modTargets.master, isMaster: true });
+
+      const maxMod = Math.max(1, ...modRows.map(m => m.count));
+      const c2 = document.getElementById("chart2-bars");
+      const tb2 = document.getElementById("tbl2-body");
+      c2.innerHTML = ""; tb2.innerHTML = "";
+
+      modRows.forEach(m => {
+        const sup = m.count > 0 && m.count < 5;
+        const pctW = sup ? 8 : Math.round((m.count / maxMod) * 100);
+        const ach = sup ? t.suppressed : `${Math.round((m.count / m.target) * 100)}%`;
+        const fillCls = sup ? "suppressed" : (m.isMaster ? "teal" : "");
+        c2.innerHTML += `
+          <li class="bar-item">
+            <div class="bar-meta"><span>${m.label}</span><span>${fmtSafe(m.count)} / ${m.target} (${ach})</span></div>
+            <div class="bar-track" aria-hidden="true"><div class="bar-fill ${fillCls}" style="width:${pctW}%"></div></div>
+          </li>`;
+        tb2.innerHTML += `
+          <tr>
+            <th scope="row">${m.label}</th>
+            <td class="num">${fmtSafe(m.count)}</td>
+            <td class="num">${m.target}</td>
+            <td class="num">${ach}</td>
+          </tr>`;
+      });
+    }
+
+    function wireToggle(btnId, wrapId) {
+      const btn = document.getElementById(btnId);
+      const wrap = document.getElementById(wrapId);
+      btn.addEventListener("click", () => {
+        const expanded = btn.getAttribute("aria-expanded") === "true";
+        btn.setAttribute("aria-expanded", String(!expanded));
+        wrap.classList.toggle("hidden", expanded);
+        btn.textContent = !expanded ? I18N[currentLang].hideTbl : I18N[currentLang].showTbl;
+      });
+    }
+
+    wireToggle("toggle-tbl1", "tbl1-wrap");
+    wireToggle("toggle-tbl2", "tbl2-wrap");
+
+    ["filter-project", "filter-gender", "filter-disability"].forEach(id => {
+      document.getElementById(id).addEventListener("change", render);
+    });
+
+    document.getElementById("btn-reset").addEventListener("click", () => {
+      document.getElementById("filter-project").value = "all";
+      document.getElementById("filter-gender").value = "all";
+      document.getElementById("filter-disability").value = "all";
+      render();
+    });
+
+    document.getElementById("btn-en").addEventListener("click", () => {
+      currentLang = "en";
+      document.getElementById("btn-en").setAttribute("aria-pressed", "true");
+      document.getElementById("btn-bn").setAttribute("aria-pressed", "false");
+      render();
+    });
+
+    document.getElementById("btn-bn").addEventListener("click", () => {
+      currentLang = "bn";
+      document.getElementById("btn-bn").setAttribute("aria-pressed", "true");
+      document.getElementById("btn-en").setAttribute("aria-pressed", "false");
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>

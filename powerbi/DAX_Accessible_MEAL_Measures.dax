@@ -1,0 +1,77 @@
+// =============================================================================
+// INCLUSIVE ORGANISATIONAL MEAL - PRODUCTION POWER BI DAX MEASURES (MODEL A)
+// Author: Debbrata Kumar Adhikary
+// Architecture: Star-Schema + Bridge_Participant_WGSS + Small-Cell n<5 + WCAG Alt-Text
+// =============================================================================
+
+// 1. DEDUPLICATED UNIQUE PARTICIPANTS (Prevents Multi-Project Double Counting)
+// Uses HMAC-SHA256 keyed hash generated upstream in Power Query / Cloud Staging (zero PII in Power BI)
+Unique Participants (Raw) =
+DISTINCTCOUNT( Fact_Activity_Attendance[Participant_HMAC_Key] )
+
+
+// 2. UNIVERSAL SMALL-CELL SUPPRESSION (n < 5) FOR PRIVACY PROTECTION
+// Applied across both Programme Dashboards (Model A) and CFRM Summaries (Model B)
+Unique Participants (Display Safe) =
+VAR _cnt = [Unique Participants (Raw)]
+RETURN
+    SWITCH(
+        TRUE(),
+        ISBLANK(_cnt) || _cnt = 0, "0",
+        _cnt < 5, "<5 (Suppressed)",
+        FORMAT(_cnt, "#,##0")
+    )
+
+
+// 3. PERSONS WITH DISABILITIES - WG-SS (18+) & CFM (2 to 17) BRIDGE-SAFE COUNT
+// Avoids double-counting participants reporting difficulty in multiple domains (e.g., Seeing + Mobility)
+Persons with Disabilities (Raw) =
+CALCULATE(
+    DISTINCTCOUNT( Fact_Activity_Attendance[Participant_HMAC_Key] ),
+    Dim_Participant_Anon[Disability_Status_Code] IN { "WGSS_PWD_18PLUS", "CFM_PWD_2_4", "CFM_PWD_5_17" }
+)
+
+Persons with Disabilities (%) =
+VAR _total = [Unique Participants (Raw)]
+VAR _pwd   = [Persons with Disabilities (Raw)]
+RETURN
+    IF(
+        _total < 5 || _pwd < 5,
+        BLANK(),
+        DIVIDE( _pwd, _total )
+    )
+
+
+// 4. INFANTS AGED 0 TO 1 (SYSTEMATICALLY CODED AS NOT CLASSIFIED)
+Infants Under Age 2 (Not Classified) =
+CALCULATE(
+    DISTINCTCOUNT( Fact_Activity_Attendance[Participant_HMAC_Key] ),
+    Dim_Participant_Anon[Disability_Status_Code] = "NOT_CLASSIFIED_UNDER_2"
+)
+
+
+// 5. WOMEN & GIRLS WITH DISABILITIES SHARE (INTERSECTIONAL CORE KPI)
+Women and Girls with Disabilities (Raw) =
+CALCULATE(
+    DISTINCTCOUNT( Fact_Activity_Attendance[Participant_HMAC_Key] ),
+    Dim_Participant_Anon[Gender] = "Female",
+    Dim_Participant_Anon[Disability_Status_Code] IN { "WGSS_PWD_18PLUS", "CFM_PWD_2_4", "CFM_PWD_5_17" }
+)
+
+
+// 6. CONCISE DYNAMIC DAX ALT-TEXT FOR SCREEN READERS (NVDA / JAWS / TALKBACK)
+// Bound via Visual -> Format -> General -> Alt Text -> fx (Conditional Formatting)
+Dynamic Alt-Text - Programme Overview =
+VAR _project = SELECTEDVALUE( Dim_Project[Project_Name], "all active DCF project modules" )
+VAR _total   = [Unique Participants (Display Safe)]
+VAR _rawTot  = [Unique Participants (Raw)]
+VAR _wPwd    = [Women and Girls with Disabilities (Raw)]
+VAR _wPct    = IF( _rawTot >= 5 && _wPwd >= 5, FORMAT( DIVIDE( _wPwd, _rawTot ), "0%" ), "suppressed under n less than 5 rule" )
+RETURN
+    "Bar chart showing " & _total & " unique deduplicated participants across " & _project &
+    ". Women and girls with disabilities represent " & _wPct & " of the selected cohort."
+
+
+// 7. DYNAMIC ROW-LEVEL SECURITY (RLS) ROLE EXPRESSION (Power BI Desktop -> Manage Roles)
+// Applied on Dim_User_Access_Bridge filtering Dim_Project and Dim_Geography for Field Staff Viewer role:
+// [Assigned_User_Email] = USERPRINCIPALNAME()
